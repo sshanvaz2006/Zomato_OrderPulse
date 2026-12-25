@@ -1,0 +1,111 @@
+# OrderPulse
+
+OrderPulse is a delivery-risk and support-resolution prototype developed
+against the internship requirements. It combines data preparation,
+experimental machine learning, hybrid retrieval, agent safeguards and a
+FastAPI scaffold.
+
+> **Development status:** This is not a production system. The calibrated
+> risk service, verified policy corpus and complete resolution agent are
+> not yet available. No real payment or wallet integration is implemented.
+
+## Quick start: Windows and Python 3.13
+
+Run these commands from the project root. Internet access is needed to
+install dependencies.
+
+```powershell
+py -3.13 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install "torch==2.16.0+cpu" --index-url https://download.pytorch.org/whl/cpu
+.\.venv\Scripts\python.exe -m pip install -r requirements-lock.txt
+.\.venv\Scripts\python.exe -m pip install -e ".[dev]"
+.\.venv\Scripts\python.exe -m pip check
+```
+
+The dependency snapshot records the versions from the development
+environment. A clean-environment installation still needs to be verified.
+
+## Offline fictional demonstration
+
+After installing dependencies, run:
+
+```powershell
+.\.venv\Scripts\python.exe -m scripts.demo_end_to_end
+```
+
+This demonstration uses fictional tool responses and clauses. It exercises
+concurrent investigation, hybrid retrieval, the tool-call budget, a safe
+fallback and a temporary SQLite simulation record.
+
+It does not use the raw dataset, download a model, contact an LLM, issue
+credit, notify a customer or create a real support ticket.
+
+## Tests and quality checks
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest tests --cov=orderpulse --cov-report=term-missing -q
+.\.venv\Scripts\python.exe -m ruff check orderpulse tests
+.\.venv\Scripts\python.exe -m mypy --strict orderpulse
+```
+
+At the last recorded full checkpoint, **243 tests passed**, coverage was
+**91%** for the existing package, Ruff passed and strict mypy passed.
+Run the commands above for current results. These figures do not prove
+that every PRD feature is complete.
+
+## API development scaffold
+
+Start the local API with:
+
+```powershell
+.\.venv\Scripts\python.exe -m uvicorn orderpulse.api.main:app --host 127.0.0.1 --port 8000
+```
+
+- `GET /v1/health`: API liveness; reports degraded component status.
+- `POST /v1/risk/score`: currently returns 503 because a validated,
+  calibrated risk model is not connected.
+- `POST /v1/agent/resolve`: currently returns a safe 503 fallback.
+- `POST /v1/agent/resolve/stream`: streams the safe fallback with 503.
+
+The fallback does not issue credit or create a real human-review ticket.
+Interactive API documentation is available at `/docs` when the API runs.
+
+## Preliminary validation results
+
+These are development results, not final test results. Labels use synthetic
+promised ETAs and remain provisional because the start point of the source
+`Time_taken(min)` field has not been confirmed.
+
+| Regression baseline or experiment | Validation MAE | Validation RMSE |
+|---|---:|---:|
+| Zero-delay prediction | 15.41 min | 18.60 min |
+| Linear regression | 6.90 min | 8.60 min |
+| LightGBM regression | 6.32 min | 7.92 min |
+| Three-epoch weighted PyTorch experiment | 7.59 min | 9.52 min |
+
+The weighted PyTorch experiment had validation average precision 0.0648.
+In a chronological development check, temperature scaling changed ECE
+from 0.2503 to 0.2790 on the later subset. The probabilities are therefore
+not presented as calibrated or ready for use.
+
+## Data, policies and limitations
+
+- The base dataset is the PRD-specified public Kaggle food-delivery dataset.
+  Raw data is not included in Git. Check the dataset's terms before sharing.
+- Prep logs, restaurant attributes and demonstration clauses are synthetic.
+  They are not verified Zomato records or official policy.
+- The mentor policy corpus is not currently available. Retrieval examples
+  are fictional and do not establish real-policy Recall@3 or compliance.
+- The source delivery-duration definition requires clarification before
+  final labels and rider timelines can be trusted.
+- The experimental model has not met the PRD's stated targets.
+- The final test split has not been evaluated in the experiments above.
+- Current fallback and simulation components do not create a real ticket,
+  credit, wallet transaction or customer notification.
+
+## Submission status
+
+The complete model pipeline, verified-policy retrieval, tool-calling agent,
+durable audit integration, final API behaviour, evaluation reports and
+release packaging remain in progress. Results and limitations will be
+updated before final submission.

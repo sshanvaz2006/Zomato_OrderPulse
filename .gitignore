@@ -1,0 +1,45 @@
+# Python environment and generated files
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Private configuration
+.env
+.env.*
+!.env.example
+
+# Raw dataset and original download
+data/raw/
+archive (1)/
+archive (1).zip
+
+# Internal project document
+Requirements_for_Zomato_project.pdf
+
+# Mentor-provided policies: keep private until sharing is authorised
+data/policies/
+# Test coverage reports
+.coverage
+.coverage.*
+htmlcov/s
+.ruff_cache/
+
+# OrderPulse local safety additions
+__pycache__/
+.mypy_cache/
+htmlcov/
+.ipynb_checkpoints/
+*.egg-info/
+build/
+dist/
+
+# Generated data and local simulation databases
+data/processed/
+data/audit/
+*.sqlite*
+*.db
+*.db-*
+
+# May contain derived mentor-policy text or embeddings
+artifacts/index/
