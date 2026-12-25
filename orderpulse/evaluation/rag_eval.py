@@ -44,3 +44,30 @@ def mean_retrieval_metrics(
     ranks = [reciprocal_rank(retrieved, relevant) for retrieved, relevant in cases]
 
     return sum(recalls) / len(recalls), sum(ranks) / len(ranks)
+
+
+def hit_at_k(
+    retrieved_ids: list[str],
+    relevant_ids: set[str],
+    k: int = 3,
+) -> float:
+    """Return 1 if any relevant ID occurs in the first k results, else 0."""
+    if k < 1:
+        raise ValueError("k must be positive")
+
+    if not relevant_ids:
+        raise ValueError("At least one relevant ID is required")
+
+    return float(bool(set(retrieved_ids[:k]) & relevant_ids))
+
+
+def mean_hit_at_k(
+    cases: list[tuple[list[str], set[str]]],
+    k: int = 3,
+) -> float:
+    """Return the fraction of cases with a relevant ID in the first k."""
+    if not cases:
+        raise ValueError("At least one evaluation case is required")
+
+    hits = [hit_at_k(retrieved, relevant, k) for retrieved, relevant in cases]
+    return sum(hits) / len(hits)
