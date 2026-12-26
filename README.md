@@ -46,11 +46,11 @@ credit, notify a customer or create a real support ticket.
 
 ```powershell
 .\.venv\Scripts\python.exe -m pytest tests --cov=orderpulse --cov-report=term-missing -q
-.\.venv\Scripts\python.exe -m ruff check orderpulse tests
+.\.venv\Scripts\python.exe -m ruff check orderpulse tests scripts
 .\.venv\Scripts\python.exe -m mypy --strict orderpulse
 ```
 
-The most recently observed full test run had **312 passing tests** and
+At Git checkpoint 655f76b, the full test run had **312 passing tests** and
 **91% coverage**. Run the checks above for current results. Coverage does not
 prove that every PRD feature is complete.
 
@@ -110,3 +110,9 @@ The complete model pipeline, verified-policy retrieval, tool-calling agent,
 durable audit integration, final API behaviour, evaluation reports and
 release packaging remain in progress. Results and limitations will be
 updated before final submission.
+## Current development check
+
+A recent working-tree check reported 348 tests passed and 91% coverage.
+Ruff passed for orderpulse, tests and scripts; strict mypy passed
+for 71 source files. These checks do not establish completion of
+the outstanding PRD requirements.

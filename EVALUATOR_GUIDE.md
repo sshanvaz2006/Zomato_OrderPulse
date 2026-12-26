@@ -33,10 +33,10 @@ fallback, not evidence of real-policy compliance.
 ## Run checks
 
     .\.venv\Scripts\python.exe -m pytest -q --cov=orderpulse
-    .\.venv\Scripts\python.exe -m ruff check orderpulse tests
+    .\.venv\Scripts\python.exe -m ruff check orderpulse tests scripts
     .\.venv\Scripts\python.exe -m mypy --strict orderpulse
 
-The most recently observed full test run had 312 passing tests and 91%
+At Git checkpoint 655f76b, the full test run had 312 passing tests and 91%
 coverage. Run the commands above for current results.
 
 ## API scaffold
@@ -73,3 +73,10 @@ not meet the PRD targets, and the probabilities are not ready for use.
   reported experiment. The final test split remains unevaluated.
 - The optional hosted-model adapter is not connected to the API and has not
   been established as a live, policy-compliant agent.
+
+## Current development check
+
+A recent working-tree check reported 348 tests passed and 91% coverage.
+Ruff passed for orderpulse, tests and scripts; strict mypy passed
+for 71 source files. These checks do not establish completion of
+the outstanding PRD requirements.

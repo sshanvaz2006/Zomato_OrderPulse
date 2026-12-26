@@ -14,7 +14,6 @@ from orderpulse.agent.workflow import screen_proposal
 from orderpulse.rag.chunker import PolicyChunk
 from orderpulse.rag.retriever import HybridRetriever
 
-
 ORDER_ID = "ZMT-BLR-20240712-884213"
 
 
@@ -109,18 +108,18 @@ async def main() -> None:
     returned_chunks = policy_result.get("chunks")
 
     if not isinstance(returned_chunks, list):
-        raise ValueError("Unexpected fictional retrieval result")
+        raise TypeError("Unexpected fictional retrieval result")
 
     retrieved_ids: set[str] = set()
 
     for chunk in returned_chunks:
         if not isinstance(chunk, dict):
-            raise ValueError("Unexpected fictional clause")
+            raise TypeError("Unexpected fictional clause")
 
         clause_id = chunk.get("clause_id")
 
         if not isinstance(clause_id, str):
-            raise ValueError("Fictional clause is missing an ID")
+            raise TypeError("Fictional clause is missing an ID")
 
         retrieved_ids.add(clause_id)
 

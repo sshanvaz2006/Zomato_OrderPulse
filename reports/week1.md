@@ -185,3 +185,95 @@ The strongest regression baseline so far was LightGBM, with
 validation MAE 6.32 min and RMSE 7.92 min. The highest
 classification average precision so far was logistic regression
 at 0.1454.
+
+## Week 1 status summary for final submission
+
+This section summarises the current evidence. Earlier sections are
+historical progress notes and may describe steps that were incomplete
+at the time. Mentor gate-check and sign-off are not confirmed.
+
+### Five data insights
+
+1. The raw dataset contains 45,593 rows and 20 columns across 44 dates.
+2. The approximate coordinate check retained 41,953 rows, including
+   431 sign corrections. The bounding box is not an exact India boundary.
+3. The median straight-line restaurant-to-customer distance was 9.19 km;
+   this is not a road-route distance.
+4. Of 40,839 orders with preliminary labels, 539 were SLA breaches.
+   Promised ETAs are synthetic, and the source duration's starting
+   point remains unconfirmed.
+5. The source dates do not cover the June-September monsoon period;
+   monsoon performance cannot be established from these dates.
+
+### Cleaning, splits and memory
+
+The raw CSV was kept unchanged. Coordinate-valid orders were divided
+by whole dates into train, validation and test groups, with missing
+order timestamps kept separate. The report above records the counts.
+
+A 41,953-row interim DataFrame used 34.92 MB before optimisation and
+7.37 MB afterwards, a 78.88% reduction. This was a DataFrame memory
+measurement, not peak pipeline memory.
+
+### Leakage precautions and remaining verification
+
+The chronological splits have no overlapping dates. Historical rolling
+counts use earlier timestamps and exclude orders at the same timestamp.
+Actual delivery duration is a target input, not a placement-time feature.
+
+A complete end-to-end feature-provenance audit remains open. Synthetic
+preparation logs and other information unavailable at placement time
+must not be treated as valid placement-time features without proof of
+their availability. The source duration definition is also unresolved.
+
+### Outstanding Week 1 evidence
+
+- Confirm the final six-table outputs, their schemas and reproducibility.
+- Confirm support-ticket generation and its requirements.
+- Verify the final EDA notebook, plots and leakage tests.
+- Record the mentor's gate-check outcome when available.
+
+The preliminary baselines and model experiments above are validation
+results, not an independent final test evaluation.
+
+## Synthetic ticket verification - previous version
+
+- Previous file, now backed up as data/processed/support_tickets_before_v2.parquet.
+- The file contains 5,933 fictional tickets and 10 columns.
+- Ticket IDs are unique and non-missing; order IDs are non-missing.
+- All 5,933 tickets link to distinct IDs in the interim orders file.
+- All checked ticket times are after their synthetic promised ETA.
+- All recorded credit amounts are zero; 2,382 CSAT values are missing.
+- The support-ticket test file reported 7 passed.
+
+These checks do not verify actual delivery times, the full six-table
+package, reproducibility, or all ticket-generation requirements.
+
+## Prep and restaurant verification
+
+- The preliminary restaurant table contains 388 rows; restaurant keys are unique.
+- All interim orders match a restaurant key.
+- The prep table contains 41,953 rows; prep order IDs are unique and linked.
+- All 1,600 missing acceptance times correspond to missing source placement times.
+- Of rows with a known pickup time, 1,237 food-ready times are missing.
+- No acceptance-before-placement or food-ready-after-pickup cases were found.
+
+PRD column names and meanings still require reconciliation. Food-ready
+imputation remains to be verified. These are synthetic records and are
+not necessarily available at order-placement prediction time.
+
+
+## Synthetic ticket verification - current version
+
+- Current file: data/processed/support_tickets_synthetic.parquet.
+- The promoted synthetic dataset contains 5,934 tickets.
+- Regeneration with seed 42 matched the candidate exactly in this environment.
+- Ticket IDs were unique; all ticket order IDs linked to interim orders.
+- Recorded credit amounts were all zero.
+- Checked ticket times and displayed elapsed minutes agreed.
+- Ten focused ticket tests, Ruff and strict mypy passed.
+- Messages use 150 combinations of reusable phrases, fictional dish and
+  elapsed-minute slots, and seeded typo injection.
+
+The old file is backed up locally. These checks do not verify actual
+delivery times, real customer behaviour, or the complete six-table package.

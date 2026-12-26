@@ -61,7 +61,7 @@ Fictional example: an item was missing from a delivery.
     returned_chunks = result["chunks"]
 
     if not isinstance(returned_chunks, list):
-        raise ValueError("Unexpected policy-tool response")
+        raise TypeError("Unexpected policy-tool response")
 
     print(f"\nQuery: {query}")
     print(f"Tool calls used: {budget.used}")
