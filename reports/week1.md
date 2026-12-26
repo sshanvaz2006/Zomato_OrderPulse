@@ -277,3 +277,15 @@ not necessarily available at order-placement prediction time.
 
 The old file is backed up locally. These checks do not verify actual
 delivery times, real customer behaviour, or the complete six-table package.
+
+## Provisional rider-ping verification
+
+- The fictional rider-ping file contains 883,879 rows.
+- Pings link to 38,475 interim orders; 3,478 have no pings.
+- Checked timestamps fall between pickup and estimated delivery,
+  and recorded speeds are between 0 and 80 km/h.
+- The generator tests passed: 5 tests, Ruff and strict mypy.
+
+Estimated delivery assumes the source duration starts at order
+placement. That assumption is unverified. These are synthetic
+straight-line paths, not real GPS or placement-time features.

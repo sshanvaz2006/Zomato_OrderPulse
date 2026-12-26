@@ -80,3 +80,9 @@ A recent working-tree check reported 348 tests passed and 91% coverage.
 Ruff passed for orderpulse, tests and scripts; strict mypy passed
 for 71 source files. These checks do not establish completion of
 the outstanding PRD requirements.
+
+## Latest rider-ping checkpoint check
+
+A later working-tree run reported 353 tests passed. Ruff passed
+and strict mypy passed for 72 source files. The coverage value
+for that run is not recorded here.

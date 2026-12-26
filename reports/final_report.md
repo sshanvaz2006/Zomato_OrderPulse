@@ -91,3 +91,16 @@ A recent working-tree check reported 348 tests passed and 91% coverage.
 Ruff passed for orderpulse, tests and scripts; strict mypy passed
 for 71 source files. These checks do not establish completion of
 the outstanding PRD requirements.
+
+## Preliminary scaffold benchmark
+
+The local in-process benchmark is recorded in reports/load_test.md.
+Its expected 503 fallback P95 values were 1.492 ms for risk and
+1.092 ms for resolution. These are not working-model or deployed
+service results; the required networked load test remains open.
+
+## Latest rider-ping checkpoint check
+
+A later working-tree run reported 353 tests passed. Ruff passed
+and strict mypy passed for 72 source files. The coverage value
+for that run is not recorded here.
