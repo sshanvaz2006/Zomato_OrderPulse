@@ -25,6 +25,8 @@ py -3.13 -m venv .venv
 The dependency snapshot records the versions from the development
 environment. A clean-environment installation still needs to be verified.
 
+See [EVALUATOR_GUIDE.md](EVALUATOR_GUIDE.md) for the evaluator walkthrough.
+
 ## Offline fictional demonstration
 
 After installing dependencies, run:
@@ -48,10 +50,9 @@ credit, notify a customer or create a real support ticket.
 .\.venv\Scripts\python.exe -m mypy --strict orderpulse
 ```
 
-At the last recorded full checkpoint, **243 tests passed**, coverage was
-**91%** for the existing package, Ruff passed and strict mypy passed.
-Run the commands above for current results. These figures do not prove
-that every PRD feature is complete.
+The most recently observed full test run had **312 passing tests** and
+**91% coverage**. Run the checks above for current results. Coverage does not
+prove that every PRD feature is complete.
 
 ## API development scaffold
 

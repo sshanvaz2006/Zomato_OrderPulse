@@ -1,0 +1,75 @@
+# OrderPulse Evaluator Guide
+
+## Current status
+
+OrderPulse is a development prototype, not a production service. It includes
+data preparation, experimental models, fictional-policy retrieval, agent
+safeguards and a FastAPI scaffold.
+
+The validated risk service, verified policy corpus and complete resolution
+agent are not available. Real credit, wallet, notification and ticket actions
+are not implemented.
+
+## Setup
+
+Use Windows with Python 3.13 and follow the installation commands in README.md.
+Installation requires internet access and substantial disk space. The lock
+file is a development-environment snapshot. Clean-clone and ZIP installation
+still require verification.
+
+## Run the offline demonstration
+
+From the project root, run:
+
+    .\.venv\Scripts\python.exe -m scripts.demo_end_to_end
+
+The demonstration uses fictional tool results and policy examples. It shows
+investigation, retrieval, a safe fallback and a temporary simulation record.
+It does not issue credit, notify a customer or create a real support ticket.
+
+An observed run returned POLICY_UNAVAILABLE and zero credit. That is a safe
+fallback, not evidence of real-policy compliance.
+
+## Run checks
+
+    .\.venv\Scripts\python.exe -m pytest -q --cov=orderpulse
+    .\.venv\Scripts\python.exe -m ruff check orderpulse tests
+    .\.venv\Scripts\python.exe -m mypy --strict orderpulse
+
+The most recently observed full test run had 312 passing tests and 91%
+coverage. Run the commands above for current results.
+
+## API scaffold
+
+    .\.venv\Scripts\python.exe -m uvicorn orderpulse.api.main:app --host 127.0.0.1 --port 8000
+
+Open http://127.0.0.1:8000/docs locally. Health reports degraded status.
+The risk and resolution endpoints currently return safe unavailable
+responses. A fallback does not mean a real review ticket was created.
+
+## Preliminary model results
+
+The three-epoch OrderPulseNet experiment used eight candidate numeric features,
+24 placeholder slots and provisional labels. Its validation MAE was
+7.2963 minutes and trapezoidal PR-AUC was 0.0831.
+
+A later chronological validation check had MAE 7.3885 minutes, PR-AUC 0.0639,
+and ECE 0.1851 before versus 0.1883 after temperature scaling. The later check
+contained 33 breach cases and had been part of previously examined validation
+data. Under the stated simulated cost assumptions, savings were 0%.
+
+These are preliminary development results, not final test results. They do
+not meet the PRD targets, and the probabilities are not ready for use.
+
+## Data and policy limitations
+
+- The raw Kaggle dataset is not included in Git. Check its terms before sharing.
+- The source delivery-duration start point is unconfirmed.
+- Synthetic prep logs, attributes and example policies are not official records.
+- The mentor policy corpus is unavailable; policy compliance and real-policy
+  retrieval quality have not been established.
+- Prediction-time availability of all candidate features remains unverified.
+- The experimental model and preprocessing state were not saved by the
+  reported experiment. The final test split remains unevaluated.
+- The optional hosted-model adapter is not connected to the API and has not
+  been established as a live, policy-compliant agent.
