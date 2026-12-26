@@ -43,3 +43,6 @@ data/audit/
 
 # May contain derived mentor-policy text or embeddings
 artifacts/index/
+
+# Local data-derived model artifacts; review before any redistribution
+artifacts/models/

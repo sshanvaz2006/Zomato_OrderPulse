@@ -107,3 +107,17 @@ encoding requires the model to be available in the local cache.
 A working-tree run reported 356 tests passed. Ruff passed, and
 strict mypy passed for 72 source files. The coverage percentage
 for that run is not recorded here.
+
+## Local preliminary model artifacts
+
+Two preliminary models were trained and round-trip checked locally.
+The chronological experiment fitted temperature 1.0731; its later
+development-check ECE changed from 0.1851 to 0.1883. It is not
+promoted, connected to the API, or ready for real decisions.
+
+The model files and preprocessing mappings are not bundled in
+this checkpoint. The Kaggle dataset terms and redistribution of
+derived artifacts require review. The final test remains unused.
+
+The latest working-tree check reported 362 tests passed, 91%
+coverage, Ruff passing, and strict mypy passing for 72 source files.
