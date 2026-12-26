@@ -1,0 +1,10 @@
+{
+  "description": "Fictional development corpus; not official policy",
+  "policy_verified": false,
+  "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "embedding_dimension": 384,
+  "clause_count": 48,
+  "source_sha256": "3ed0d0d31b8a7d0efc73b190ec889c0d78279e8e5d0098901e277e9ba925191d",
+  "vector_order": "Same order as the source JSONL clause rows",
+  "bm25": "Rebuilt from chunks by HybridRetriever"
+}

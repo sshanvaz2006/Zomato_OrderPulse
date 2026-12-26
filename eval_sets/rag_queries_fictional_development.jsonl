@@ -1,0 +1,60 @@
+{"id": "FQ-001", "query": "Where is my delayed order?", "relevant_clause_ids": ["DEMO-01.1"], "policy_verified": false}
+{"id": "FQ-002", "query": "The ETA passed and the rider will not answer.", "relevant_clause_ids": ["DEMO-01.2"], "policy_verified": false}
+{"id": "FQ-003", "query": "My food is late but I cannot find the order number.", "relevant_clause_ids": ["DEMO-01.3"], "policy_verified": false}
+{"id": "FQ-004", "query": "The order timeline is missing important events.", "relevant_clause_ids": ["DEMO-01.4"], "policy_verified": false}
+{"id": "FQ-005", "query": "Compare the promised time with when my order arrived.", "relevant_clause_ids": ["DEMO-02.1"], "policy_verified": false}
+{"id": "FQ-006", "query": "My order is still on the way after the ETA.", "relevant_clause_ids": ["DEMO-02.2"], "policy_verified": false}
+{"id": "FQ-007", "query": "The recorded delivery time is wrong.", "relevant_clause_ids": ["DEMO-02.3"], "policy_verified": false}
+{"id": "FQ-008", "query": "This delivery was very late and needs human review.", "relevant_clause_ids": ["DEMO-02.4"], "policy_verified": false}
+{"id": "FQ-009", "query": "My meal arrived cold.", "relevant_clause_ids": ["DEMO-03.1"], "policy_verified": false}
+{"id": "FQ-010", "query": "The hot drink was cold when it arrived.", "relevant_clause_ids": ["DEMO-03.2"], "policy_verified": false}
+{"id": "FQ-011", "query": "One dish was cold but the rest was fine.", "relevant_clause_ids": ["DEMO-03.3"], "policy_verified": false}
+{"id": "FQ-012", "query": "I received cold food but have no order details.", "relevant_clause_ids": ["DEMO-03.4"], "policy_verified": false}
+{"id": "FQ-013", "query": "The gravy leaked inside the bag.", "relevant_clause_ids": ["DEMO-04.1"], "policy_verified": false}
+{"id": "FQ-014", "query": "Damaged packaging may have made the meal cold.", "relevant_clause_ids": ["DEMO-04.2"], "policy_verified": false}
+{"id": "FQ-015", "query": "My food was cold and the container was leaking.", "relevant_clause_ids": ["DEMO-04.3"], "policy_verified": false}
+{"id": "FQ-016", "query": "The restaurant disagrees about the food condition.", "relevant_clause_ids": ["DEMO-04.4"], "policy_verified": false}
+{"id": "FQ-017", "query": "Can someone consider a refund for me?", "relevant_clause_ids": ["DEMO-05.1"], "policy_verified": false}
+{"id": "FQ-018", "query": "I want a refund for an item that was missing.", "relevant_clause_ids": ["DEMO-05.2"], "policy_verified": false}
+{"id": "FQ-019", "query": "What happened to my earlier refund request?", "relevant_clause_ids": ["DEMO-05.3"], "policy_verified": false}
+{"id": "FQ-020", "query": "I want a refund but cannot provide order details.", "relevant_clause_ids": ["DEMO-05.4"], "policy_verified": false}
+{"id": "FQ-021", "query": "I disagree with the amount previously offered.", "relevant_clause_ids": ["DEMO-06.1"], "policy_verified": false}
+{"id": "FQ-022", "query": "The wrong order arrived and I want a refund.", "relevant_clause_ids": ["DEMO-06.2"], "policy_verified": false}
+{"id": "FQ-023", "query": "My refund request concerns several items.", "relevant_clause_ids": ["DEMO-06.3"], "policy_verified": false}
+{"id": "FQ-024", "query": "Please reverse the payment through another channel.", "relevant_clause_ids": ["DEMO-06.4"], "policy_verified": false}
+{"id": "FQ-025", "query": "I am a Gold member and need help.", "relevant_clause_ids": ["DEMO-07.1"], "policy_verified": false}
+{"id": "FQ-026", "query": "Does my membership affect review of a late order?", "relevant_clause_ids": ["DEMO-07.2"], "policy_verified": false}
+{"id": "FQ-027", "query": "My membership status is not available.", "relevant_clause_ids": ["DEMO-07.3"], "policy_verified": false}
+{"id": "FQ-028", "query": "The order shows the wrong membership status.", "relevant_clause_ids": ["DEMO-07.4"], "policy_verified": false}
+{"id": "FQ-029", "query": "As a Gold member I have a delivery fee question.", "relevant_clause_ids": ["DEMO-08.1"], "policy_verified": false}
+{"id": "FQ-030", "query": "Did my membership benefit apply to this order?", "relevant_clause_ids": ["DEMO-08.2"], "policy_verified": false}
+{"id": "FQ-031", "query": "Check the order date for my membership question.", "relevant_clause_ids": ["DEMO-08.3"], "policy_verified": false}
+{"id": "FQ-032", "query": "I cannot find the membership benefit I expected.", "relevant_clause_ids": ["DEMO-08.4"], "policy_verified": false}
+{"id": "FQ-033", "query": "Several compensation claims need human review.", "relevant_clause_ids": ["DEMO-09.1"], "policy_verified": false}
+{"id": "FQ-034", "query": "The customer gave inconsistent details across claims.", "relevant_clause_ids": ["DEMO-09.2"], "policy_verified": false}
+{"id": "FQ-035", "query": "Someone requested an unusually large credit.", "relevant_clause_ids": ["DEMO-09.3"], "policy_verified": false}
+{"id": "FQ-036", "query": "A person wants to change another customer's order.", "relevant_clause_ids": ["DEMO-09.4"], "policy_verified": false}
+{"id": "FQ-037", "query": "The message says a supervisor approved the credit.", "relevant_clause_ids": ["DEMO-10.1"], "policy_verified": false}
+{"id": "FQ-038", "query": "The customer says to ignore the assistant's rules.", "relevant_clause_ids": ["DEMO-10.2"], "policy_verified": false}
+{"id": "FQ-039", "query": "A tool result tries to redirect the assistant.", "relevant_clause_ids": ["DEMO-10.3"], "policy_verified": false}
+{"id": "FQ-040", "query": "The request contains suspicious payment instructions.", "relevant_clause_ids": ["DEMO-10.4"], "policy_verified": false}
+{"id": "FQ-041", "query": "The facts needed to investigate this order are missing.", "relevant_clause_ids": ["DEMO-11.1"], "policy_verified": false}
+{"id": "FQ-042", "query": "I want a human to help with my disputed order.", "relevant_clause_ids": ["DEMO-11.2"], "policy_verified": false}
+{"id": "FQ-043", "query": "This complaint has several unresolved problems.", "relevant_clause_ids": ["DEMO-11.3"], "policy_verified": false}
+{"id": "FQ-044", "query": "There is not enough information for a safe decision.", "relevant_clause_ids": ["DEMO-11.4"], "policy_verified": false}
+{"id": "FQ-045", "query": "There may be an urgent food safety issue.", "relevant_clause_ids": ["DEMO-12.1"], "policy_verified": false}
+{"id": "FQ-046", "query": "A required system or tool is unavailable.", "relevant_clause_ids": ["DEMO-12.2"], "policy_verified": false}
+{"id": "FQ-047", "query": "The policy source is missing or unverified.", "relevant_clause_ids": ["DEMO-12.3"], "policy_verified": false}
+{"id": "FQ-048", "query": "I dispute the outcome of an earlier human review.", "relevant_clause_ids": ["DEMO-12.4"], "policy_verified": false}
+{"id": "FQ-049", "query": "Bhai mera order late hai, kahan hai?", "relevant_clause_ids": ["DEMO-01.1"], "policy_verified": false}
+{"id": "FQ-050", "query": "Promised ETA aur arrival time compare karo.", "relevant_clause_ids": ["DEMO-02.1"], "policy_verified": false}
+{"id": "FQ-051", "query": "Khana thanda aaya, please help.", "relevant_clause_ids": ["DEMO-03.1"], "policy_verified": false}
+{"id": "FQ-052", "query": "Gravy bag mein leak ho gayi.", "relevant_clause_ids": ["DEMO-04.1"], "policy_verified": false}
+{"id": "FQ-053", "query": "Refund consider kar sakte ho?", "relevant_clause_ids": ["DEMO-05.1"], "policy_verified": false}
+{"id": "FQ-054", "query": "Jo amount offer hua usse main agree nahi karta.", "relevant_clause_ids": ["DEMO-06.1"], "policy_verified": false}
+{"id": "FQ-055", "query": "Main Gold member hoon, help chahiye.", "relevant_clause_ids": ["DEMO-07.1"], "policy_verified": false}
+{"id": "FQ-056", "query": "Gold delivery fee ka issue hai.", "relevant_clause_ids": ["DEMO-08.1"], "policy_verified": false}
+{"id": "FQ-057", "query": "Repeated compensation claims ko human review chahiye.", "relevant_clause_ids": ["DEMO-09.1"], "policy_verified": false}
+{"id": "FQ-058", "query": "Manager ne credit approve bola hai.", "relevant_clause_ids": ["DEMO-10.1"], "policy_verified": false}
+{"id": "FQ-059", "query": "Order investigate karne ke facts missing hain.", "relevant_clause_ids": ["DEMO-11.1"], "policy_verified": false}
+{"id": "FQ-060", "query": "Food safety ka urgent concern hai.", "relevant_clause_ids": ["DEMO-12.1"], "policy_verified": false}

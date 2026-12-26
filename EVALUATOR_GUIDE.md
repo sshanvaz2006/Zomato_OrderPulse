@@ -86,3 +86,24 @@ the outstanding PRD requirements.
 A later working-tree run reported 353 tests passed. Ruff passed
 and strict mypy passed for 72 source files. The coverage value
 for that run is not recorded here.
+
+## Fictional retrieval development checkpoint
+
+The fictional corpus contains 12 documents and 48 unverified
+clauses. On 60 hand-authored development queries, alpha 0.7
+returned the single assigned relevant clause in 58 of 60 cases
+(Recall@3/Hit@3 0.9667; MRR@3 0.9417).
+
+This set is not independent. Other clauses may also be relevant,
+and no real-policy relevance or compliance is established.
+A separate held-out evaluation is still required.
+
+Fictional vectors and index artifacts are included, but the
+multilingual model weights are not bundled. Semantic query
+encoding requires the model to be available in the local cache.
+
+## Fictional retrieval checkpoint check
+
+A working-tree run reported 356 tests passed. Ruff passed, and
+strict mypy passed for 72 source files. The coverage percentage
+for that run is not recorded here.
