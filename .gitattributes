@@ -1,0 +1,3 @@
+# Preserve exact bytes used by retrieval artifact hashes.
+eval_sets/rag_queries_fictional_heldout.jsonl -text whitespace=cr-at-eol
+data/processed/policy_clauses_fictional.jsonl -text whitespace=cr-at-eol

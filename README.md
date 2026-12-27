@@ -157,3 +157,8 @@ derived artifacts require review. The final test remains unused.
 
 The latest working-tree check reported 362 tests passed, 91%
 coverage, Ruff passing, and strict mypy passing for 72 source files.
+
+## Preliminary data rebuild
+
+See [DATA_REBUILD_GUIDE.md](DATA_REBUILD_GUIDE.md) for the local
+six-table rebuild order, observed counts and known limitations.

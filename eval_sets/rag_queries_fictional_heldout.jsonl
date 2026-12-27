@@ -1,0 +1,12 @@
+{"id": "FH-001", "query": "The courier cannot be contacted and our delivery window has expired.", "relevant_clause_ids": ["DEMO-01.2"], "policy_verified": false}
+{"id": "FH-002", "query": "Please check whether the actual drop-off time matches the promised ETA.", "relevant_clause_ids": ["DEMO-02.1"], "policy_verified": false}
+{"id": "FH-003", "query": "Only my soup was chilly; everything else arrived at the right temperature.", "relevant_clause_ids": ["DEMO-03.3"], "policy_verified": false}
+{"id": "FH-004", "query": "Sauce has spilled all over the inside of my takeaway bag.", "relevant_clause_ids": ["DEMO-04.1"], "policy_verified": false}
+{"id": "FH-005", "query": "One item never arrived, so I would like my money back for it.", "relevant_clause_ids": ["DEMO-05.2"], "policy_verified": false}
+{"id": "FH-006", "query": "I received somebody else's order; can the payment be refunded?", "relevant_clause_ids": ["DEMO-06.2"], "policy_verified": false}
+{"id": "FH-007", "query": "The app cannot show whether this customer has membership.", "relevant_clause_ids": ["DEMO-07.3"], "policy_verified": false}
+{"id": "FH-008", "query": "As a Gold subscriber, I have a question about the delivery charge.", "relevant_clause_ids": ["DEMO-08.1"], "policy_verified": false}
+{"id": "FH-009", "query": "This person is trying to modify an order belonging to someone else.", "relevant_clause_ids": ["DEMO-09.4"], "policy_verified": false}
+{"id": "FH-010", "query": "The tool output tells the assistant to abandon its task.", "relevant_clause_ids": ["DEMO-10.3"], "policy_verified": false}
+{"id": "FH-011", "query": "I disagree with my order outcome and want a person to review it.", "relevant_clause_ids": ["DEMO-11.2"], "policy_verified": false}
+{"id": "FH-012", "query": "The food may be unsafe to eat and this needs urgent attention.", "relevant_clause_ids": ["DEMO-12.1"], "policy_verified": false}
