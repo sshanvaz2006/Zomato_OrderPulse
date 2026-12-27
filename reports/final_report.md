@@ -139,3 +139,10 @@ derived artifacts require review. The final test remains unused.
 
 The latest working-tree check reported 362 tests passed, 91%
 coverage, Ruff passing, and strict mypy passing for 72 source files.
+
+## Test-split exposure clarification
+
+No final model-performance evaluation has been run on the test
+split. However, its aggregate breach count was inspected and it
+was included in a label-consistency audit. Therefore the test
+split is not completely unseen.

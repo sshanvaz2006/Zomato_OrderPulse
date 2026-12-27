@@ -100,3 +100,58 @@ derived artifacts require review. The final test remains unused.
 
 The latest working-tree check reported 362 tests passed, 91%
 coverage, Ruff passing, and strict mypy passing for 72 source files.
+
+## Rolling-feature consistency check
+
+Recomputing kitchen_load_30m and zone_order_count_60m from
+the interim orders produced zero mismatches with saved values.
+Appending 500 future orders changed zero earlier feature values.
+This does not prove complete provenance for all model inputs.
+
+## Additional feature and preprocessing checks
+
+The saved distance and placement-time features were recomputed and
+matched within numerical tolerance. The interim input file matched the
+chronological model configuration's recorded hash. Refitting
+preprocessing on labelled training rows matched the saved state, and
+train, validation and test dates did not overlap.
+
+These checks do not establish that source coordinates or city type were
+available at prediction time, nor do they resolve the source duration
+definition. No test-set model evaluation was performed.
+
+## Test-split exposure clarification
+
+No final model-performance evaluation has been run on the test
+split. However, its aggregate breach count was inspected and it
+was included in a label-consistency audit. Therefore the test
+split is not completely unseen.
+
+## Provisional Huber choice
+
+For further development, Huber delta 12 was selected provisionally.
+On the previously examined tuning dates, its MAE was 6.8355 minutes
+versus 6.8307 for MSE, while its uncalibrated average precision was
+0.1161 versus 0.0853. The MAE difference is about 0.29 seconds.
+This trade-off does not establish generalisation: the period was
+reused for selection, the Stormy-and-Festival slice had only 17
+rows, and LightGBM had lower same-split MAE. The final model and
+test-set evaluation remain open.
+
+## Preliminary ten-configuration experiment
+
+See reports/neural_experiment_table_preliminary.md for ten distinct
+neural configurations with MAE, RMSE, AP, PR-AUC, F1 and ECE.
+The validation dates were repeatedly examined; the later check is
+not independent. Labels and prediction-time feature provenance
+remain provisional. No test model-performance evaluation was run.
+
+On the later development check, the lowest neural MAE was 6.8867
+minutes. The same-period LightGBM regression baseline achieved
+6.3792 minutes. The neural configuration with the highest PR-AUC
+had PR-AUC 0.1143, F1 0 at its selected threshold and ECE 0.1254.
+The tested simulated strategies did not demonstrate positive
+savings on that check. No model from these sweeps was promoted.
+
+The experiment table alone does not satisfy the remaining Week 2
+performance, independent evaluation, provenance or mentor gates.

@@ -1,0 +1,277 @@
+{
+  "status": "preliminary_validation_only",
+  "source_sha256": "299a42118005e8563aa009fea1bbe2b8f9fbdb5f543c552f90a91c4c060ac632",
+  "seed": 42,
+  "training_rows": 26267,
+  "training_class_ratio": 77.6437125748503,
+  "periods": {
+    "model_selection": {
+      "start_date": "2022-03-24",
+      "end_date": "2022-03-25",
+      "rows": 1868,
+      "breaches": 23
+    },
+    "calibration": {
+      "start_date": "2022-03-26",
+      "end_date": "2022-03-27",
+      "rows": 1860,
+      "breaches": 33
+    },
+    "threshold_selection": {
+      "start_date": "2022-03-28",
+      "end_date": "2022-03-28",
+      "rows": 998,
+      "breaches": 21
+    },
+    "later_check": {
+      "start_date": "2022-03-29",
+      "end_date": "2022-03-30",
+      "rows": 1855,
+      "breaches": 33
+    }
+  },
+  "huber_delta": 12.0,
+  "huber_selected_on_previously_examined_validation": true,
+  "later_check_previously_examined": true,
+  "test_model_performance_evaluated": false,
+  "labels_and_feature_provenance_provisional": true,
+  "cost_assumptions": {
+    "reactive": 95.0,
+    "proactive": 35.0,
+    "false_alarm": 12.0
+  },
+  "results": [
+    {
+      "model": "ratio x0.5, lambda 5",
+      "details": {
+        "huber_delta": 12.0,
+        "positive_weight_multiplier": 0.5,
+        "positive_weight": 38.82185628742515,
+        "classification_weight": 5.0,
+        "best_epoch": 3
+      },
+      "temperature": 0.6469722309459205,
+      "threshold_selected_earlier": 0.95,
+      "later_mae_min": 6.891613006591797,
+      "later_rmse_min": 8.6840703767361,
+      "later_average_precision": 0.11921977253276912,
+      "later_trapezoidal_pr_auc": 0.1143126327990879,
+      "later_f1_at_selected_threshold": 0.0,
+      "later_nll_before": 0.2274085206987501,
+      "later_nll_after": 0.21608273491125826,
+      "later_ece_before": 0.14686986278365805,
+      "later_ece_after": 0.125438902628181,
+      "threshold_selection_cost": {
+        "threshold": 0.95,
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 21,
+        "total_cost": 1995.0,
+        "baseline_cost": 1995.0,
+        "savings_per_1000": 0.0
+      },
+      "later_simulated_cost": {
+        "threshold": 0.95,
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 33,
+        "total_cost": 3135.0,
+        "baseline_cost": 3135.0,
+        "savings_per_1000": 0.0
+      }
+    },
+    {
+      "model": "ratio x1, lambda 5",
+      "details": {
+        "huber_delta": 12.0,
+        "positive_weight_multiplier": 1.0,
+        "positive_weight": 77.6437125748503,
+        "classification_weight": 5.0,
+        "best_epoch": 3
+      },
+      "temperature": 1.1907527289246216,
+      "threshold_selected_earlier": 0.9,
+      "later_mae_min": 6.932664394378662,
+      "later_rmse_min": 8.723801547487277,
+      "later_average_precision": 0.10978565591547065,
+      "later_trapezoidal_pr_auc": 0.10597520715548694,
+      "later_f1_at_selected_threshold": 0.0,
+      "later_nll_before": 0.328775311999843,
+      "later_nll_after": 0.3256568782834143,
+      "later_ece_before": 0.19873717625731613,
+      "later_ece_after": 0.2054535594310562,
+      "threshold_selection_cost": {
+        "threshold": 0.9,
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 21,
+        "total_cost": 1995.0,
+        "baseline_cost": 1995.0,
+        "savings_per_1000": 0.0
+      },
+      "later_simulated_cost": {
+        "threshold": 0.9,
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 33,
+        "total_cost": 3135.0,
+        "baseline_cost": 3135.0,
+        "savings_per_1000": 0.0
+      }
+    },
+    {
+      "model": "ratio x2, lambda 5",
+      "details": {
+        "huber_delta": 12.0,
+        "positive_weight_multiplier": 2.0,
+        "positive_weight": 155.2874251497006,
+        "classification_weight": 5.0,
+        "best_epoch": 3
+      },
+      "temperature": 1.871386161003977,
+      "threshold_selected_earlier": 0.85,
+      "later_mae_min": 6.985090255737305,
+      "later_rmse_min": 8.77371446371049,
+      "later_average_precision": 0.10895065248628535,
+      "later_trapezoidal_pr_auc": 0.10501416135255025,
+      "later_f1_at_selected_threshold": 0.0,
+      "later_nll_before": 0.4697133954578722,
+      "later_nll_after": 0.4133269869001248,
+      "later_ece_before": 0.2509693987036869,
+      "later_ece_after": 0.26685267418053427,
+      "threshold_selection_cost": {
+        "threshold": 0.85,
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 21,
+        "total_cost": 1995.0,
+        "baseline_cost": 1995.0,
+        "savings_per_1000": 0.0
+      },
+      "later_simulated_cost": {
+        "threshold": 0.85,
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 33,
+        "total_cost": 3135.0,
+        "baseline_cost": 3135.0,
+        "savings_per_1000": 0.0
+      }
+    },
+    {
+      "model": "ratio x1, lambda 1",
+      "details": {
+        "huber_delta": 12.0,
+        "positive_weight_multiplier": 1.0,
+        "positive_weight": 77.6437125748503,
+        "classification_weight": 1.0,
+        "best_epoch": 3
+      },
+      "temperature": 1.1897229753229206,
+      "threshold_selected_earlier": 0.8,
+      "later_mae_min": 6.9087748527526855,
+      "later_rmse_min": 8.696239439165689,
+      "later_average_precision": 0.08138747619825806,
+      "later_trapezoidal_pr_auc": 0.07910781919574855,
+      "later_f1_at_selected_threshold": 0.0,
+      "later_nll_before": 0.3721138192079312,
+      "later_nll_after": 0.36856520311253066,
+      "later_ece_before": 0.22620053361161171,
+      "later_ece_after": 0.23423811060641492,
+      "threshold_selection_cost": {
+        "threshold": 0.8,
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 21,
+        "total_cost": 1995.0,
+        "baseline_cost": 1995.0,
+        "savings_per_1000": 0.0
+      },
+      "later_simulated_cost": {
+        "threshold": 0.8,
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 33,
+        "total_cost": 3135.0,
+        "baseline_cost": 3135.0,
+        "savings_per_1000": 0.0
+      }
+    },
+    {
+      "model": "ratio x1, lambda 10",
+      "details": {
+        "huber_delta": 12.0,
+        "positive_weight_multiplier": 1.0,
+        "positive_weight": 77.6437125748503,
+        "classification_weight": 10.0,
+        "best_epoch": 3
+      },
+      "temperature": 1.188217983559914,
+      "threshold_selected_earlier": 0.85,
+      "later_mae_min": 7.020048141479492,
+      "later_rmse_min": 8.816263031208246,
+      "later_average_precision": 0.08493085743699082,
+      "later_trapezoidal_pr_auc": 0.07906090498146061,
+      "later_f1_at_selected_threshold": 0.046511627906976744,
+      "later_nll_before": 0.31876653904840585,
+      "later_nll_after": 0.3140170013266761,
+      "later_ece_before": 0.18819792374449804,
+      "later_ece_after": 0.19429324612020005,
+      "threshold_selection_cost": {
+        "threshold": 0.85,
+        "true_positives": 1,
+        "false_positives": 5,
+        "false_negatives": 20,
+        "total_cost": 1995.0,
+        "baseline_cost": 1995.0,
+        "savings_per_1000": 0.0
+      },
+      "later_simulated_cost": {
+        "threshold": 0.85,
+        "true_positives": 1,
+        "false_positives": 9,
+        "false_negatives": 32,
+        "total_cost": 3183.0,
+        "baseline_cost": 3135.0,
+        "savings_per_1000": -25.87601078167116
+      }
+    },
+    {
+      "model": "LightGBM baseline",
+      "details": {
+        "regression_estimators": 200,
+        "classification_estimators": 200,
+        "probability_clip": 1e-07
+      },
+      "temperature": 1.5398922958333845,
+      "threshold_selected_earlier": 0.45,
+      "later_mae_min": 6.379243911595392,
+      "later_rmse_min": 8.057761981247813,
+      "later_average_precision": 0.10893211629890263,
+      "later_trapezoidal_pr_auc": 0.10171156438750657,
+      "later_f1_at_selected_threshold": 0.045454545454545456,
+      "later_nll_before": 0.08731213444913402,
+      "later_nll_after": 0.07143116011059522,
+      "later_ece_before": 0.016835923132313045,
+      "later_ece_after": 0.013518445449962665,
+      "threshold_selection_cost": {
+        "threshold": 0.45,
+        "true_positives": 2,
+        "false_positives": 5,
+        "false_negatives": 19,
+        "total_cost": 1935.0,
+        "baseline_cost": 1995.0,
+        "savings_per_1000": 60.120240480961925
+      },
+      "later_simulated_cost": {
+        "threshold": 0.45,
+        "true_positives": 1,
+        "false_positives": 10,
+        "false_negatives": 32,
+        "total_cost": 3195.0,
+        "baseline_cost": 3135.0,
+        "savings_per_1000": -32.34501347708895
+      }
+    }
+  ]
+}

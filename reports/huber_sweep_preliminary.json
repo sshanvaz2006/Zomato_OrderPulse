@@ -1,0 +1,181 @@
+{
+  "status": "preliminary_validation_only",
+  "source_sha256": "299a42118005e8563aa009fea1bbe2b8f9fbdb5f543c552f90a91c4c060ac632",
+  "seed": 42,
+  "max_epochs_per_neural_model": 3,
+  "training_rows": 26267,
+  "model_selection_start": "2022-03-24",
+  "model_selection_end": "2022-03-25",
+  "model_selection_rows": 1868,
+  "tuning_start": "2022-03-26",
+  "tuning_end": "2022-03-30",
+  "tuning_rows": 4713,
+  "tuning_period_previously_examined": true,
+  "test_model_performance_evaluated": false,
+  "labels_and_feature_provenance_provisional": true,
+  "stormy_and_festival_definition": "intersection",
+  "results": [
+    {
+      "model": "Huber delta=2",
+      "best_epoch_by_selection_loss": 3,
+      "tuning_average_precision_uncalibrated": 0.08723857833817689,
+      "slices": {
+        "overall": {
+          "count": 4713,
+          "mae": 7.078302607676949,
+          "rmse": 8.823866702371305
+        },
+        "stormy": {
+          "count": 1590,
+          "mae": 7.105964348451146,
+          "rmse": 8.733897845418266
+        },
+        "festival": {
+          "count": 80,
+          "mae": 14.497147980332375,
+          "rmse": 15.362641216920233
+        },
+        "stormy_and_festival": {
+          "count": 17,
+          "mae": 15.476174312479356,
+          "rmse": 16.00566367524788
+        }
+      }
+    },
+    {
+      "model": "Huber delta=5",
+      "best_epoch_by_selection_loss": 3,
+      "tuning_average_precision_uncalibrated": 0.10388528257278282,
+      "slices": {
+        "overall": {
+          "count": 4713,
+          "mae": 6.894990141619903,
+          "rmse": 8.618420038799876
+        },
+        "stormy": {
+          "count": 1590,
+          "mae": 6.941277729340319,
+          "rmse": 8.562381331894974
+        },
+        "festival": {
+          "count": 80,
+          "mae": 14.967788565158845,
+          "rmse": 15.743265983799695
+        },
+        "stormy_and_festival": {
+          "count": 17,
+          "mae": 16.052148552501905,
+          "rmse": 16.407406037234303
+        }
+      }
+    },
+    {
+      "model": "Huber delta=8",
+      "best_epoch_by_selection_loss": 3,
+      "tuning_average_precision_uncalibrated": 0.10436584596904122,
+      "slices": {
+        "overall": {
+          "count": 4713,
+          "mae": 6.843568048228283,
+          "rmse": 8.540009162123132
+        },
+        "stormy": {
+          "count": 1590,
+          "mae": 6.866013321786556,
+          "rmse": 8.484273125399122
+        },
+        "festival": {
+          "count": 80,
+          "mae": 15.178211566805839,
+          "rmse": 15.93016802901347
+        },
+        "stormy_and_festival": {
+          "count": 17,
+          "mae": 16.39092518301571,
+          "rmse": 16.743103377238388
+        }
+      }
+    },
+    {
+      "model": "Huber delta=12",
+      "best_epoch_by_selection_loss": 3,
+      "tuning_average_precision_uncalibrated": 0.11610779796469309,
+      "slices": {
+        "overall": {
+          "count": 4713,
+          "mae": 6.835530365699673,
+          "rmse": 8.518765639129947
+        },
+        "stormy": {
+          "count": 1590,
+          "mae": 6.888152190274413,
+          "rmse": 8.504951647931971
+        },
+        "festival": {
+          "count": 80,
+          "mae": 15.185575461387634,
+          "rmse": 15.911614152038158
+        },
+        "stormy_and_festival": {
+          "count": 17,
+          "mae": 16.335482372957117,
+          "rmse": 16.684643760389015
+        }
+      }
+    },
+    {
+      "model": "MSE",
+      "best_epoch_by_selection_loss": 3,
+      "tuning_average_precision_uncalibrated": 0.08525123715709279,
+      "slices": {
+        "overall": {
+          "count": 4713,
+          "mae": 6.830713827064177,
+          "rmse": 8.490763638024745
+        },
+        "stormy": {
+          "count": 1590,
+          "mae": 6.7978031543065915,
+          "rmse": 8.412525651016736
+        },
+        "festival": {
+          "count": 80,
+          "mae": 15.221067267656327,
+          "rmse": 15.912868676259993
+        },
+        "stormy_and_festival": {
+          "count": 17,
+          "mae": 16.283978560391596,
+          "rmse": 16.64910443810121
+        }
+      }
+    },
+    {
+      "model": "LightGBM baseline",
+      "best_epoch_by_selection_loss": null,
+      "tuning_average_precision_uncalibrated": null,
+      "slices": {
+        "overall": {
+          "count": 4713,
+          "mae": 6.273789515882356,
+          "rmse": 7.9028563166230565
+        },
+        "stormy": {
+          "count": 1590,
+          "mae": 6.360616192750337,
+          "rmse": 7.901522111146952
+        },
+        "festival": {
+          "count": 80,
+          "mae": 14.720694328007493,
+          "rmse": 15.494865485310827
+        },
+        "stormy_and_festival": {
+          "count": 17,
+          "mae": 15.62991574855444,
+          "rmse": 16.11226914789482
+        }
+      }
+    }
+  ]
+}

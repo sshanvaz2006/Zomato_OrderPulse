@@ -289,3 +289,22 @@ delivery times, real customer behaviour, or the complete six-table package.
 Estimated delivery assumes the source duration starts at order
 placement. That assumption is unverified. These are synthetic
 straight-line paths, not real GPS or placement-time features.
+
+## Rolling-feature consistency check
+
+Recomputing kitchen_load_30m and zone_order_count_60m from
+the interim orders produced zero mismatches with saved values.
+Appending 500 future orders changed zero earlier feature values.
+This does not prove complete provenance for all model inputs.
+
+## Additional feature and preprocessing checks
+
+The saved distance and placement-time features were recomputed and
+matched within numerical tolerance. The interim input file matched the
+chronological model configuration's recorded hash. Refitting
+preprocessing on labelled training rows matched the saved state, and
+train, validation and test dates did not overlap.
+
+These checks do not establish that source coordinates or city type were
+available at prediction time, nor do they resolve the source duration
+definition. No test-set model evaluation was performed.

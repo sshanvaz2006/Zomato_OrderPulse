@@ -69,8 +69,9 @@ not meet the PRD targets, and the probabilities are not ready for use.
 - The mentor policy corpus is unavailable; policy compliance and real-policy
   retrieval quality have not been established.
 - Prediction-time availability of all candidate features remains unverified.
-- The experimental model and preprocessing state were not saved by the
-  reported experiment. The final test split remains unevaluated.
+- Preliminary model and preprocessing artifacts were saved locally,
+  but are not bundled, promoted or connected to the API. Test labels
+  were inspected in aggregate; test model performance was not evaluated.
 - The optional hosted-model adapter is not connected to the API and has not
   been established as a live, policy-compliant agent.
 
@@ -117,7 +118,8 @@ promoted, connected to the API, or ready for real decisions.
 
 The model files and preprocessing mappings are not bundled in
 this checkpoint. The Kaggle dataset terms and redistribution of
-derived artifacts require review. The final test remains unused.
+derived artifacts require review. Test labels were inspected in aggregate,
+but no test-set model-performance evaluation has been run.
 
 The latest working-tree check reported 362 tests passed, 91%
 coverage, Ruff passing, and strict mypy passing for 72 source files.
