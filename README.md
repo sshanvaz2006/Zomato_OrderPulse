@@ -62,6 +62,12 @@ At Git checkpoint 655f76b, the full test run had **312 passing tests** and
 **91% coverage**. Run the checks above for current results. Coverage does not
 prove that every PRD feature is complete.
 
+## Local browser demo
+
+Start the API using the command below, then open http://127.0.0.1:8000/demo in a browser on the same computer.
+
+The page uses fixed fictional examples. Health and the safe resolution fallback work without the optional model artifact. The fictional model score requires the local preliminary artifact. No real credit or support ticket is created; a simulated event may be recorded if the simulation database is configured.
+
 ## API development scaffold
 
 Start the local API with:

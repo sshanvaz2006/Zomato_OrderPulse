@@ -5,6 +5,7 @@ from typing import Literal
 from fastapi import FastAPI
 from pydantic import BaseModel
 
+from orderpulse.api.demo_ui import router as demo_ui_router
 from orderpulse.api.feature_demo import router as feature_demo_router
 from orderpulse.api.fictional_demo import router as fictional_demo_router
 from orderpulse.api.resolution import router as resolution_router
@@ -44,3 +45,5 @@ app.include_router(stream_router)
 app.include_router(fictional_demo_router)
 
 app.include_router(feature_demo_router)
+
+app.include_router(demo_ui_router)
