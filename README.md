@@ -27,6 +27,14 @@ environment. A clean-environment installation still needs to be verified.
 
 See [EVALUATOR_GUIDE.md](EVALUATOR_GUIDE.md) for the evaluator walkthrough.
 
+## Offline readiness check
+
+From a project checkout, run:
+
+    python -m scripts.check_readiness --strict
+
+The command prints JSON for people and automation. Exit code 0 means Python 3.13, project files and required modules were discoverable; exit code 1 means a core check failed. It does not load or validate the model, run the API, or prove a clean install. Data, preliminary artifact files and the embedding cache are reported separately and do not determine the strict exit code.
+
 ## Offline fictional demonstration
 
 After installing dependencies, run:
