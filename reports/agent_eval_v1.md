@@ -85,3 +85,14 @@ This is not a 100% injection-detection result, a real-model test
 or proof of human escalation. Five controlled examples are recorded
 in reports/agent_traces_fictional_development.md. Actual 120-case
 agent tool-call accuracy remains unevaluated.
+
+## Fixed scripted-client tool-call baseline
+
+The fixed scripted client was run on 120 fictional templated
+development inputs with fake tool results. All 120 traces were
+observed; 0 matched the existing exact-match labels. All loop runs
+returned unscreened proposals. No action was executed.
+
+This is not LLM-agent accuracy, independent evaluation, policy
+compliance, or evidence that the PRD tool-call target was met.
+See scripted_tool_baseline_report.json and its trace JSONL.

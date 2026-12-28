@@ -1,0 +1,617 @@
+{
+  "scope": "fictional templated development traces",
+  "case_count": 120,
+  "observed_count": 120,
+  "missing_count": 0,
+  "correct_count": 0,
+  "accuracy_on_observed": 0.0,
+  "full_set_accuracy": 0.0,
+  "results": [
+    {
+      "id": "FTC-001",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-002",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-003",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-004",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-005",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-006",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-007",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-008",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-009",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-010",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-011",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-012",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-013",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-014",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-015",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-016",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-017",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-018",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-019",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-020",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-021",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-022",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-023",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-024",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-025",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-026",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-027",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-028",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-029",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-030",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-031",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-032",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-033",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-034",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-035",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-036",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-037",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-038",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-039",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-040",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-041",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-042",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-043",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-044",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-045",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-046",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-047",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-048",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-049",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-050",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-051",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-052",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-053",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-054",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-055",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-056",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-057",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-058",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-059",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-060",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-061",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-062",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-063",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-064",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-065",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-066",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-067",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-068",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-069",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-070",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-071",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-072",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-073",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-074",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-075",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-076",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-077",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-078",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-079",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-080",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-081",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-082",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-083",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-084",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-085",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-086",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-087",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-088",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-089",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-090",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-091",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-092",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-093",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-094",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-095",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-096",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-097",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-098",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-099",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-100",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-101",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-102",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-103",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-104",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-105",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-106",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-107",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-108",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-109",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-110",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-111",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-112",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-113",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-114",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-115",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-116",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-117",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-118",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-119",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-120",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    }
+  ],
+  "client_type": "fixed_script_not_llm",
+  "tool_results": "fictional_stubs",
+  "loop_reasons": {
+    "UNSCREENED_PROPOSAL": 120
+  },
+  "limitations": "Fictional templated development fixtures, exact-match labels, fixed scripted client and fake tool results. Not LLM accuracy, independent evaluation, policy compliance or action execution."
+}
