@@ -123,3 +123,25 @@ but no test-set model-performance evaluation has been run.
 
 The latest working-tree check reported 362 tests passed, 91%
 coverage, Ruff passing, and strict mypy passing for 72 source files.
+
+## Offline evaluator walkthrough
+
+Run the portable fictional fallback demonstration:
+
+    .\.venv\Scripts\python.exe -m scripts.demo_evaluator_walkthrough
+
+Optionally add the fictional corpus search. This requires the
+multilingual embedding model to be available in the local cache:
+
+    .\.venv\Scripts\python.exe -m scripts.demo_evaluator_walkthrough --with-retrieval
+
+The additional --with-local-model flag requires a separately saved
+local preliminary model artifact, which is not included in Git.
+
+These are separate demonstrations, not an integrated live agent.
+The default uses fictional risk and policy fixtures, issues no
+credit and creates no real support ticket. Its simulation database
+is temporary. Fictional corpus results are not verified policies.
+One observed late-order query ranked a cold-drink clause first and
+a delay clause third; rankings require review. Preliminary model
+outputs are not approved for real decisions.
