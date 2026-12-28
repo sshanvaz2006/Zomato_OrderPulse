@@ -46,3 +46,17 @@ Orders retain source names such as ID and lack some PRD fields, including
 customer_id and order_value_inr. Restaurant and prep-log keys use preliminary
 names. Renaming alone does not establish contract compatibility. A clean
 rebuild and full schema and referential-integrity checks remain open.
+
+## One-command local candidate rebuild
+
+With the separately obtained CSV at data/raw/orders_base.csv and
+the bundled fictional policy artifacts present, run from the
+project root using a NEW output directory:
+
+    .\.venv\Scripts\python.exe -m scripts.rebuild_six_table_candidate --output-dir "$env:TEMP\OrderPulseCandidate_New"
+
+The command does not overwrite an existing output directory.
+It produces a local provisional bundle, not a complete PRD package.
+Preserve the generated ID mapping: rebuilding from a changed source
+set may assign different IDs. Do not redistribute source-derived
+files until their terms have been clarified.
