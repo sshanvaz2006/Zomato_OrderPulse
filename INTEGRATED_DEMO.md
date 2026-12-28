@@ -21,3 +21,14 @@ The local model and cached embedding weights are required. Fictional
 policies are unverified, so screening records a simulated fallback.
 No credit, real action or support ticket is created. The temporary
 simulation ledger is deleted when the demonstration ends.
+
+## Optional local Ollama experiment
+
+Run: python -m scripts.demo_ollama_tool_loop
+
+Requires Ollama running locally, qwen2.5:1.5b, the preliminary
+model artifact and cached multilingual embedding weights.
+Ollama and its model are optional and are not included in the ZIP.
+
+This is a single fictional experiment, not an evaluated or approved
+agent. Policy is unverified and real resolution actions are disabled.
