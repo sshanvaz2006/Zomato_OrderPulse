@@ -1,0 +1,33 @@
+{
+  "scope": "fictional templated development traces",
+  "case_count": 3,
+  "observed_count": 3,
+  "missing_count": 0,
+  "correct_count": 0,
+  "accuracy_on_observed": 0.0,
+  "results": [
+    {
+      "id": "FTC-001",
+      "correct": false,
+      "reason": "CALL_COUNT_MISMATCH"
+    },
+    {
+      "id": "FTC-061",
+      "correct": false,
+      "reason": "CALL_COUNT_MISMATCH"
+    },
+    {
+      "id": "FTC-120",
+      "correct": false,
+      "reason": "CALL_COUNT_MISMATCH"
+    }
+  ],
+  "model": "qwen2.5:1.5b",
+  "sample_selection": "evenly spaced fictional development inputs",
+  "loop_reasons": {
+    "MODEL_UNAVAILABLE": 3
+  },
+  "limitations": "Small non-independent development sample; fake tool results; exact-match trace labels; membership flag not supplied to the model loop. This is not the 120-case PRD result, policy compliance or an action-execution evaluation. Some rejected requests may be blocked before reaching the recorded dispatcher.",
+  "sample_exact_match_accuracy": 0.0,
+  "full_fixture_case_count": 120
+}
