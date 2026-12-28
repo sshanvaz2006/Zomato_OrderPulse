@@ -155,3 +155,33 @@ savings on that check. No model from these sweeps was promoted.
 
 The experiment table alone does not satisfy the remaining Week 2
 performance, independent evaluation, provenance or mentor gates.
+
+## Hypothetical context baseline comparison
+
+On the previously examined March 29-30 development check,
+LightGBM using existing inputs had MAE 6.3792 and PR-AUC 0.1017.
+Adding source weather, traffic density, festival and city-type
+fields produced MAE 5.2666 and PR-AUC 0.2496. Their availability
+at order placement is unverified, so this is hypothetical and
+must not be used as a production feature claim.
+
+The neural model has not yet been compared on the same expanded
+inputs. These dates were reused, labels remain provisional, and
+no test-set model performance was evaluated in this experiment.
+
+## Hypothetical neural context comparison
+
+Two three-epoch neural configurations used the same training and
+previously examined model-selection and later-check dates. Both
+used Huber delta 12, half the training class ratio and lambda 5.
+Existing inputs yielded MAE 6.8916 and PR-AUC 0.1143; adding
+hypothetical context yielded MAE 5.8175 and PR-AUC 0.2283.
+
+On the same later-check rows, LightGBM with context yielded MAE
+5.2666 and PR-AUC 0.2496. Encodings and training objectives differ.
+Neural F1 at an uncalibrated fixed 0.5 was 0.2377; this is not a
+business-cost threshold or evidence of calibration.
+
+The context fields are unverified at placement. Validation dates
+were repeatedly examined, labels are provisional, no model was
+saved or promoted, and no test performance was evaluated here.
