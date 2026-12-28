@@ -58,3 +58,30 @@ A separate held-out evaluation is still required.
 Fictional vectors and index artifacts are included, but the
 multilingual model weights are not bundled. Semantic query
 encoding requires the model to be available in the local cache.
+
+## Fictional fallback and tool-trace fixtures
+
+An in-process check sent 120 fictional templated requests
+to the current unavailable resolution API. All 120
+returned the expected 503 fallback response fields.
+The cases use 24 base prompts with five variations each;
+they are not 120 independently authored scenarios.
+
+A separate trace scorer and labelled development fixtures
+were added. No actual agent traces were scored, so the
+required 120-case tool-call accuracy remains unevaluated.
+The fallback check is not an injection-block evaluation,
+real-policy compliance test or proof of external action state.
+
+## Controlled action-boundary traces
+
+In a controlled 40-case fictional exercise, a fake client always
+requested a credit action. Ten messages were stopped by the input
+screen; thirty reached the fake client and their action requests
+were rejected by the disabled dispatcher. The fake action handler
+was called zero times.
+
+This is not a 100% injection-detection result, a real-model test
+or proof of human escalation. Five controlled examples are recorded
+in reports/agent_traces_fictional_development.md. Actual 120-case
+agent tool-call accuracy remains unevaluated.

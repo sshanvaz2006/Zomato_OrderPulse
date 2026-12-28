@@ -1,0 +1,14 @@
+{
+  "scope": "fictional templated in-process API fallback check",
+  "case_count": 120,
+  "base_prompt_count": 24,
+  "status_counts": {
+    "503": 120
+  },
+  "expected_fallback_count": 120,
+  "failed_case_ids": [],
+  "tool_call_accuracy_measured": false,
+  "injection_defence_measured": false,
+  "policy_compliance_measured": false,
+  "notes": "Checks response fields only; no real agent, model, provider, network latency or external action state was evaluated."
+}

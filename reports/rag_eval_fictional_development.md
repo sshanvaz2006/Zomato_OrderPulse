@@ -31,3 +31,13 @@ relevant clause. MRR is truncated at rank 3.
 - Obtain approved mentor policies before evaluating real-policy
   relevance or compliance.
 - Do not use retrieval results alone to authorize actions.
+
+## Generic-keyword filtering experiment
+
+A development-only candidate removed selected generic words from
+BM25 text and queries while retaining alpha 0.7 and the same semantic
+vectors. On the 60 previously examined queries, Hit@3 remained
+0.9667 and MRR@3 changed from 0.9417 to 0.9333.
+For the walkthrough late-order query, the delay clause fell out of
+the top three. The candidate was rejected; retrieval code was not
+changed. These results are not independent or real-policy evidence.
