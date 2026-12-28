@@ -145,3 +145,19 @@ is temporary. Fictional corpus results are not verified policies.
 One observed late-order query ranked a cold-drink clause first and
 a delay clause third; rankings require review. Preliminary model
 outputs are not approved for real decisions.
+
+## Fictional API model demonstrations
+
+Two development-only endpoints demonstrate preliminary local inference:
+
+- GET /v1/demo/fictional-risk scores one fabricated example.
+- POST /v1/demo/risk-from-features scores explicitly supplied fictional features.
+
+Run the API from the project root. These endpoints require the local
+preliminary_chronological_v1 artifact; without it they return HTTP 503.
+The artifact is preliminary and is not a promoted model.
+
+Scores are not adequately calibrated and must not be used for real orders
+or resolution actions. These demos do not execute actions or create audits.
+The PRD risk and resolution routes still return their safe unavailable
+responses. This is not an integrated agent or an independent evaluation.

@@ -5,6 +5,8 @@ from typing import Literal
 from fastapi import FastAPI
 from pydantic import BaseModel
 
+from orderpulse.api.feature_demo import router as feature_demo_router
+from orderpulse.api.fictional_demo import router as fictional_demo_router
 from orderpulse.api.resolution import router as resolution_router
 from orderpulse.api.resolution_stream import router as stream_router
 from orderpulse.api.risk import router as risk_router
@@ -38,3 +40,7 @@ app.include_router(risk_router)
 app.include_router(resolution_router)
 
 app.include_router(stream_router)
+
+app.include_router(fictional_demo_router)
+
+app.include_router(feature_demo_router)
