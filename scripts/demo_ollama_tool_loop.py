@@ -107,6 +107,56 @@ class LocalOllamaClient:
 
     def __init__(self) -> None:
         self.requested_tools: list[str] = []
+        self.last_diagnostic: str | None = None
+        self._pending_steps: list[ModelStep] = []
+        self._pending_after_call_id: str | None = None
+
+    def _parse_batched_response(
+        self,
+        message: object,
+        history_length: int,
+        order_id: str,
+    ) -> ModelStep:
+        """Validate a whole batch before queuing its individual calls."""
+        calls = message.get("tool_calls") if isinstance(message, dict) else None
+
+        if not isinstance(calls, list) or len(calls) <= 1:
+            return parse_message(message, history_length + 1)
+
+        if history_length + len(calls) > 6:
+            raise ValueError("Batch exceeds tool budget")
+
+        steps: list[ModelStep] = []
+
+        for index, call in enumerate(calls):
+            step = parse_message(
+                {"tool_calls": [call]},
+                history_length + index + 1,
+            )
+
+            if step.tool_name is None or step.tool_arguments is None:
+                raise ValueError("Invalid batch tool")
+
+            schema = TOOL_SCHEMAS.get(step.tool_name)
+            if schema is None:
+                raise ValueError("Invalid batch tool")
+
+            try:
+                schema.model_validate(step.tool_arguments)
+            except ValueError as exc:
+                raise ValueError("Invalid batch tool arguments") from exc
+
+            if (
+                step.tool_name in {"predict_order_risk", "get_order_timeline"}
+                and step.tool_arguments.get("order_id") != order_id
+            ):
+                raise ValueError("Batch contains another order")
+
+            steps.append(step)
+
+        self._pending_steps = steps[1:]
+        self._pending_after_call_id = steps[0].call_id
+        return steps[0]
 
     async def next_step(
         self,
@@ -114,6 +164,19 @@ class LocalOllamaClient:
         customer_message: str,
         history: tuple[ToolExchange, ...],
     ) -> ModelStep:
+        if self._pending_steps:
+            if not history or history[-1].call_id != self._pending_after_call_id:
+                self._pending_steps.clear()
+                self.last_diagnostic = "BATCH_HISTORY_MISMATCH"
+                raise ValueError("Batch history mismatch")
+
+            step = self._pending_steps.pop(0)
+            self._pending_after_call_id = step.call_id
+            if step.tool_name is None:
+                raise ValueError("Invalid queued tool")
+            self.requested_tools.append(step.tool_name)
+            return step
+
         messages: list[dict[str, object]] = [
             {
                 "role": "system",
@@ -165,8 +228,35 @@ class LocalOllamaClient:
         completed = {exchange.tool_name for exchange in history}
 
         for attempt in range(3):
-            response = await asyncio.to_thread(request_ollama, payload)
-            step = parse_message(response.get("message"), len(history) + 1)
+            try:
+                response = await asyncio.to_thread(request_ollama, payload)
+            except (OSError, TimeoutError):
+                self.last_diagnostic = "LOCAL_REQUEST_FAILED"
+                raise
+            except (TypeError, ValueError):
+                self.last_diagnostic = "INVALID_LOCAL_RESPONSE"
+                raise
+
+            try:
+                step = self._parse_batched_response(
+                    response.get("message"), len(history), order_id
+                )
+            except (TypeError, ValueError) as exc:
+                known_errors = {
+                    "Invalid Ollama message": "INVALID_MESSAGE",
+                    "Invalid tool calls": "INVALID_TOOL_CALLS",
+                    "Exactly one tool call per step is supported": (
+                        "MULTIPLE_OR_INVALID_CALLS"
+                    ),
+                    "Invalid tool function": "INVALID_TOOL_FUNCTION",
+                    "Batch exceeds tool budget": "BATCH_OVER_BUDGET",
+                    "Invalid batch tool arguments": "INVALID_BATCH_ARGUMENTS",
+                    "Batch contains another order": "BATCH_ORDER_MISMATCH",
+                    "Unknown tool or invalid arguments": "UNKNOWN_TOOL_OR_ARGUMENTS",
+                    "Empty model response": "EMPTY_MODEL_RESPONSE",
+                }
+                self.last_diagnostic = known_errors.get(str(exc), "INVALID_MODEL_STEP")
+                raise
 
             if step.tool_name is not None:
                 self.requested_tools.append(step.tool_name)
@@ -177,6 +267,7 @@ class LocalOllamaClient:
                 return step
 
             if attempt == 2:
+                self.last_diagnostic = "INCOMPLETE_TOOL_SEQUENCE"
                 raise ValueError("Model ended before required tools completed")
 
             messages.append({"role": "assistant", "content": step.final_text})
@@ -211,6 +302,7 @@ async def run_demo(ledger: DurableSimulationLedger) -> dict[str, object]:
         "model": MODEL,
         "loop_status": result.status,
         "loop_reason": result.reason,
+        "diagnostic": client.last_diagnostic,
         "requested_tools": client.requested_tools,
         "tool_calls_counted": result.tool_calls,
         "action_executed": False,
