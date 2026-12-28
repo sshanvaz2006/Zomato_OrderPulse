@@ -162,11 +162,36 @@ class LocalOllamaClient:
             "options": {"temperature": 0, "num_predict": 200},
         }
 
-        response = await asyncio.to_thread(request_ollama, payload)
-        step = parse_message(response.get("message"), len(history) + 1)
-        if step.tool_name is not None:
-            self.requested_tools.append(step.tool_name)
-        return step
+        completed = {exchange.tool_name for exchange in history}
+
+        for attempt in range(3):
+            response = await asyncio.to_thread(request_ollama, payload)
+            step = parse_message(response.get("message"), len(history) + 1)
+
+            if step.tool_name is not None:
+                self.requested_tools.append(step.tool_name)
+                return step
+
+            missing = [name for name in TOOL_SCHEMAS if name not in completed]
+            if not missing:
+                return step
+
+            if attempt == 2:
+                raise ValueError("Model ended before required tools completed")
+
+            messages.append({"role": "assistant", "content": step.final_text})
+            messages.append(
+                {
+                    "role": "user",
+                    "content": (
+                        "The investigation is incomplete. Call one missing "
+                        "tool now, rather than giving a final response. "
+                        "Missing tools: " + ", ".join(missing)
+                    ),
+                }
+            )
+
+        raise RuntimeError("Unexpected retry state")
 
 
 async def run_demo(ledger: DurableSimulationLedger) -> dict[str, object]:
