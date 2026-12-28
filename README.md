@@ -23,7 +23,7 @@ py -3.13 -m venv .venv
 ```
 
 The dependency snapshot records the versions from the development
-environment. A clean-environment installation still needs to be verified.
+environment. A fresh virtual environment was installed and tested on the development Windows machine; shared caches and other operating systems have not been independently checked.
 
 See [EVALUATOR_GUIDE.md](EVALUATOR_GUIDE.md) for the evaluator walkthrough.
 
