@@ -1,4 +1,4 @@
-﻿"""Run clearly separated offline OrderPulse demonstrations."""
+"""Run clearly separated offline OrderPulse demonstrations."""
 
 import argparse
 import subprocess
@@ -37,6 +37,11 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="Also run the preliminary local-model reload demonstration.",
     )
+    parser.add_argument(
+        "--with-integrated-investigation",
+        action="store_true",
+        help="Run the fictional model, timeline and policy investigation.",
+    )
     args = parser.parse_args(argv)
 
     print("=== ORDERPULSE OFFLINE EVALUATOR WALKTHROUGH ===", flush=True)
@@ -56,6 +61,9 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.with_local_model:
         steps.append("scripts.demo_calibrated_artifact")
+
+    if args.with_integrated_investigation:
+        steps.append("scripts.demo_integrated_fictional_investigation")
 
     for module in steps:
         if not run_step(module):
