@@ -161,3 +161,5 @@ Scores are not adequately calibrated and must not be used for real orders
 or resolution actions. These demos do not execute actions or create audits.
 The PRD risk and resolution routes still return their safe unavailable
 responses. This is not an integrated agent or an independent evaluation.
+
+[Fictional integrated investigation](INTEGRATED_DEMO.md)
