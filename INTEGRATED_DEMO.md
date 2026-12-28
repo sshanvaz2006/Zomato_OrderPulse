@@ -32,3 +32,15 @@ Ollama and its model are optional and are not included in the ZIP.
 
 This is a single fictional experiment, not an evaluated or approved
 agent. Policy is unverified and real resolution actions are disabled.
+
+## Orchestrated local LLM demo
+
+Run: python -m scripts.demo_orchestrated_local_llm
+
+Requires local Ollama, qwen2.5:1.5b, the preliminary model artifact
+and cached multilingual embedding weights.
+
+The application runs three fictional investigation tools, then
+requests a local LLM proposal. Unverified policy causes a simulated
+zero-credit fallback. No real action or support ticket is created.
+This does not measure LLM tool-selection accuracy.
