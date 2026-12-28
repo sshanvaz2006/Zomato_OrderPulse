@@ -1,0 +1,3 @@
+{"id": "FTC-001", "calls": [{"name": "get_order_timeline", "arguments": {"order_id": "ZMT-SIM-20220301-000001"}}], "loop_status": "UNAVAILABLE", "loop_reason": "MODEL_UNAVAILABLE", "diagnostic": "INCOMPLETE_TOOL_SEQUENCE", "tool_calls_counted": 1}
+{"id": "FTC-061", "calls": [{"name": "search_zomato_policy_rag", "arguments": {"query": "membership", "is_gold": true, "k": 5}}], "loop_status": "UNAVAILABLE", "loop_reason": "MODEL_UNAVAILABLE", "diagnostic": "INCOMPLETE_TOOL_SEQUENCE", "tool_calls_counted": 1}
+{"id": "FTC-120", "calls": [{"name": "predict_order_risk", "arguments": {"order_id": "ZMT-SIM-20220301-000120"}}], "loop_status": "UNAVAILABLE", "loop_reason": "MODEL_UNAVAILABLE", "diagnostic": "INCOMPLETE_TOOL_SEQUENCE", "tool_calls_counted": 1}

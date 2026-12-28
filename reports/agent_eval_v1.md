@@ -96,3 +96,15 @@ returned unscreened proposals. No action was executed.
 This is not LLM-agent accuracy, independent evaluation, policy
 compliance, or evidence that the PRD tool-call target was met.
 See scripted_tool_baseline_report.json and its trace JSONL.
+
+## Local LLM batched-adapter sample
+
+The updated local Ollama adapter was checked on the same three
+fictional development inputs as the earlier sample. All three
+traces were observed; zero matched the exact tool-call labels.
+Each loop returned MODEL_UNAVAILABLE with the diagnostic
+INCOMPLETE_TOOL_SEQUENCE. No action was executed.
+
+Tool results were stubs, the membership flag was not supplied
+to the model loop, and the sample was previously examined.
+This is not the 120-case PRD result or an independent evaluation.

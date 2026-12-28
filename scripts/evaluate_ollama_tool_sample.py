@@ -2,6 +2,7 @@
 
 import argparse
 import asyncio
+import hashlib
 import json
 from collections import Counter
 from pathlib import Path
@@ -55,6 +56,7 @@ async def run_case(case: dict[str, object]) -> dict[str, object]:
         "calls": dispatcher.calls,
         "loop_status": result.status,
         "loop_reason": result.reason,
+        "diagnostic": client.last_diagnostic,
         "tool_calls_counted": result.tool_calls,
     }
 
@@ -68,19 +70,33 @@ async def collect(sample: list[dict[str, object]]) -> list[dict[str, object]]:
     return observations
 
 
+def output_paths(prefix: str) -> tuple[Path, Path]:
+    """Create separate trace and report paths for a named sample."""
+    if not prefix.strip():
+        raise ValueError("Output prefix must not be blank")
+
+    return Path(f"{prefix}_traces.jsonl"), Path(f"{prefix}_report.json")
+
+
 def main() -> None:
     """Capture a small sample before loading its expected labels."""
     parser = argparse.ArgumentParser()
     parser.add_argument("--limit", type=int, default=3)
+    parser.add_argument(
+        "--output-prefix",
+        default="reports/ollama_tool_sample",
+    )
     args = parser.parse_args()
 
-    traces_path = Path("reports/ollama_tool_sample_traces.jsonl")
-    report_path = Path("reports/ollama_tool_sample_report.json")
+    traces_path, report_path = output_paths(args.output_prefix)
     if traces_path.exists() or report_path.exists():
         raise FileExistsError("Sample output already exists; refusing to overwrite")
 
     inputs = read_jsonl(Path("eval_sets/agent_inputs_fictional_development.jsonl"))
     sample = select_sample(inputs, args.limit)
+    adapter_hash = hashlib.sha256(
+        Path("scripts/demo_ollama_tool_loop.py").read_bytes()
+    ).hexdigest()
     observations = asyncio.run(collect(sample))
 
     selected_ids = {item["id"] for item in sample}
@@ -91,6 +107,7 @@ def main() -> None:
     report["sample_exact_match_accuracy"] = report.pop("full_set_accuracy")
     report["full_fixture_case_count"] = len(inputs)
     report["model"] = MODEL
+    report["adapter_file_sha256"] = adapter_hash
     report["sample_selection"] = "evenly spaced fictional development inputs"
     report["loop_reasons"] = dict(Counter(
         str(item["loop_reason"]) for item in observations
@@ -118,7 +135,10 @@ def main() -> None:
     print("Sample accuracy:", report["sample_exact_match_accuracy"])
     print("Loop reasons:", report["loop_reasons"])
     print("Saved:", traces_path, "and", report_path)
-    print("This is not the 120-case PRD evaluation.")
+    if len(sample) < len(inputs):
+        print("This is not the 120-case PRD evaluation.")
+    else:
+        print("This is a templated development fixture run, not an independent evaluation.")
 
 
 if __name__ == "__main__":
