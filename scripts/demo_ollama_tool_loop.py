@@ -229,7 +229,9 @@ class LocalOllamaClient:
             "options": {"temperature": 0, "num_predict": 200},
         }
 
-        completed = {exchange.tool_name for exchange in history}
+        completed = {
+            exchange.tool_name for exchange in history if not exchange.is_error
+        }
 
         for attempt in range(3):
             try:

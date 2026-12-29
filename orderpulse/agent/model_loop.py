@@ -11,9 +11,31 @@ import re
 from dataclasses import dataclass
 from typing import Literal, Protocol
 
+from pydantic import ValidationError
+
 from orderpulse.agent.budget import ToolBudget, ToolCallLimitExceeded
 from orderpulse.agent.dispatcher import ToolDispatcher
 from orderpulse.agent.injection_guard import screen_customer_message
+from orderpulse.agent.tool_schemas import (
+    GetOrderTimelineArgs,
+    PredictOrderRiskArgs,
+    SearchPolicyArgs,
+    ToolArguments,
+)
+
+_REPAIRABLE_SCHEMAS: dict[str, type[ToolArguments]] = {
+    "predict_order_risk": PredictOrderRiskArgs,
+    "get_order_timeline": GetOrderTimelineArgs,
+    "search_zomato_policy_rag": SearchPolicyArgs,
+}
+
+_REPAIR_HINTS = {
+    "predict_order_risk": "Provide only a valid order_id.",
+    "get_order_timeline": "Provide only a valid order_id.",
+    "search_zomato_policy_rag": (
+        "Provide a non-empty query. Only query, k, section and is_gold are allowed."
+    ),
+}
 
 
 @dataclass(frozen=True)
@@ -24,6 +46,7 @@ class ToolExchange:
     tool_name: str
     arguments_json: str
     result_json: str
+    is_error: bool = False
 
 
 @dataclass(frozen=True)
@@ -100,6 +123,8 @@ async def run_model_loop(
     async def run() -> ModelLoopResult:
         history: list[ToolExchange] = []
         seen_call_ids: set[str] = set()
+        repair_used = False
+        pending_repair_tool: str | None = None
 
         # Six tool requests plus one opportunity for a final response.
         for _ in range(7):
@@ -117,6 +142,9 @@ async def run_model_loop(
                 return unavailable("INVALID_MODEL_STEP")
 
             if step.kind == "final":
+                if pending_repair_tool is not None:
+                    return unavailable("REPAIR_REQUIRED")
+
                 if (
                     step.final_text is None
                     or not step.final_text.strip()
@@ -145,6 +173,13 @@ async def run_model_loop(
             ):
                 return unavailable("INVALID_MODEL_STEP")
 
+            if pending_repair_tool is not None and step.tool_name != pending_repair_tool:
+                try:
+                    budget.claim()
+                except ToolCallLimitExceeded:
+                    return unavailable("TOOL_LIMIT_REACHED")
+                return unavailable("REPAIR_TOOL_MISMATCH")
+
             seen_call_ids.add(step.call_id)
 
             # Risk and timeline calls must not switch to another order.
@@ -168,11 +203,56 @@ async def run_model_loop(
                 if len(arguments_json) > 8192:
                     return unavailable("TOOL_ARGUMENTS_TOO_LARGE")
 
-                result = await dispatcher.call(
-                    step.tool_name,
-                    step.tool_arguments,
-                    budget,
-                )
+                schema = _REPAIRABLE_SCHEMAS.get(step.tool_name)
+                invalid_arguments = False
+
+                if schema is not None:
+                    try:
+                        schema.model_validate(step.tool_arguments)
+                    except ValidationError:
+                        invalid_arguments = True
+
+                try:
+                    result = await dispatcher.call(
+                        step.tool_name,
+                        step.tool_arguments,
+                        budget,
+                    )
+                except ValidationError:
+                    # Only retry an independently confirmed argument error.
+                    # Dispatcher has already counted the attempted call.
+                    if not invalid_arguments or schema is None or repair_used:
+                        return unavailable("TOOL_UNAVAILABLE_OR_REJECTED")
+
+                    if budget.remaining == 0:
+                        return unavailable("TOOL_LIMIT_REACHED")
+
+                    repair_used = True
+                    pending_repair_tool = step.tool_name
+                    history.append(
+                        ToolExchange(
+                            call_id=step.call_id,
+                            tool_name=step.tool_name,
+                            arguments_json=arguments_json,
+                            result_json=json.dumps(
+                                {
+                                    "error": "INVALID_TOOL_ARGUMENTS",
+                                    "instruction": (
+                                        "Retry the same tool once. "
+                                        + _REPAIR_HINTS[step.tool_name]
+                                    ),
+                                }
+                            ),
+                            is_error=True,
+                        )
+                    )
+                    continue
+
+                if invalid_arguments:
+                    return unavailable("TOOL_VALIDATION_INCONSISTENT")
+
+                if pending_repair_tool is not None:
+                    pending_repair_tool = None
 
                 result_json = json.dumps(
                     result,
