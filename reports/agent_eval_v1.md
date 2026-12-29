@@ -108,3 +108,19 @@ INCOMPLETE_TOOL_SEQUENCE. No action was executed.
 Tool results were stubs, the membership flag was not supplied
 to the model loop, and the sample was previously examined.
 This is not the 120-case PRD result or an independent evaluation.
+
+## Local LLM schema-shaped fixture sample
+
+Three previously examined fictional development cases were
+run with schema-shaped fake tool results and fictional
+membership metadata. Zero of three traces matched the exact
+labels; two loops returned unscreened proposals and one was
+unavailable. No action was executed.
+
+In two cases both investigation tools were requested, but
+policy-search arguments differed from the exact labels. One
+case did not complete the required investigation tools.
+Exact query matching may reject reasonable wording variants.
+
+This is not an independent or 120-case PRD evaluation. The
+fixtures are fictional and cannot establish policy compliance.

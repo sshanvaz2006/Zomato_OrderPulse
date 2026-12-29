@@ -1,0 +1,34 @@
+{
+  "scope": "fictional templated development traces",
+  "case_count": 3,
+  "observed_count": 3,
+  "missing_count": 0,
+  "correct_count": 0,
+  "accuracy_on_observed": 0.0,
+  "results": [
+    {
+      "id": "FTC-001",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-061",
+      "correct": false,
+      "reason": "CALL_COUNT_MISMATCH"
+    },
+    {
+      "id": "FTC-120",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    }
+  ],
+  "sample_exact_match_accuracy": 0.0,
+  "full_fixture_case_count": 120,
+  "model": "qwen2.5:1.5b",
+  "adapter_file_sha256": "c06f21345ac5efc305de8f58ba7e54d63023a1f1b64add7d84b521666cc2031b",
+  "loop_reasons": {
+    "UNSCREENED_PROPOSAL": 2,
+    "MODEL_UNAVAILABLE": 1
+  },
+  "limitations": "Three previously examined fictional development cases; schema-shaped fake tool results and fictional membership metadata; exact-match labels. Not independent, not the 120-case result, and not evidence of policy compliance or action execution. Conditions differ from the earlier three-case sample."
+}
