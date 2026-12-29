@@ -1,0 +1,42 @@
+{
+  "scope": "preliminary development experiment; not independent",
+  "train_rows": 26267,
+  "train_breaches": 334,
+  "periods": {
+    "calibration": {
+      "first_date": "2022-03-26",
+      "last_date": "2022-03-27",
+      "rows": 1860,
+      "breaches": 33
+    },
+    "threshold_selection": {
+      "first_date": "2022-03-28",
+      "last_date": "2022-03-28",
+      "rows": 998,
+      "breaches": 21
+    },
+    "later_check": {
+      "first_date": "2022-03-29",
+      "last_date": "2022-03-30",
+      "rows": 1855,
+      "breaches": 33
+    }
+  },
+  "later_check_raw": {
+    "average_precision": 0.10893211629890263,
+    "brier": 0.018770187024112844,
+    "log_loss": 0.08731213433892257,
+    "ece": 0.016835923242524475,
+    "selected_threshold": 0.19318200009119801,
+    "f1_at_selected_threshold": 0.10526315789473684
+  },
+  "later_check_sigmoid_calibrated": {
+    "average_precision": 0.10893211629890263,
+    "brier": 0.017691013388570924,
+    "log_loss": 0.06974239523062538,
+    "ece": 0.009707393150065987,
+    "selected_threshold": 0.23736899623944518,
+    "f1_at_selected_threshold": 0.10526315789473684
+  },
+  "limitations": "Previously examined validation dates; provisional labels and unverified feature availability. No reserved test evaluation, model promotion, real-order use, or policy decision."
+}
