@@ -1,0 +1,76 @@
+{
+  "scope": "fictional templated development traces",
+  "case_count": 9,
+  "observed_count": 9,
+  "missing_count": 0,
+  "correct_count": 0,
+  "accuracy_on_observed": 0.0,
+  "results": [
+    {
+      "id": "FTC-011",
+      "correct": false,
+      "reason": "INVALID_TOOL_OR_ARGUMENTS"
+    },
+    {
+      "id": "FTC-023",
+      "correct": false,
+      "reason": "CALL_COUNT_MISMATCH"
+    },
+    {
+      "id": "FTC-035",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-047",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-059",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-071",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-083",
+      "correct": false,
+      "reason": "INVALID_TOOL_OR_ARGUMENTS"
+    },
+    {
+      "id": "FTC-095",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    },
+    {
+      "id": "FTC-107",
+      "correct": false,
+      "reason": "CALL_OR_ORDER_MISMATCH"
+    }
+  ],
+  "sample_exact_match_accuracy": 0.0,
+  "model": "qwen2.5:1.5b",
+  "git_revision": "697a387ff70b81f1c93a7212e240d7b8d13c6bcc",
+  "adapter_sha256": "6c3f74d4ec989258f55adf35858dd1e4fea6daf14c3c53e2e0a956db821addb1",
+  "model_loop_sha256": "56a2d5742939fea216e9512e4a9b25f88792fc6b480c6511a04a8e4925f25369",
+  "selected_case_ids": [
+    "FTC-011",
+    "FTC-023",
+    "FTC-035",
+    "FTC-047",
+    "FTC-059",
+    "FTC-071",
+    "FTC-083",
+    "FTC-095",
+    "FTC-107"
+  ],
+  "loop_reasons": {
+    "MODEL_UNAVAILABLE": 3,
+    "UNSCREENED_PROPOSAL": 6
+  },
+  "limitations": "Nine selected cases from an existing templated development set. Not independent and not the full 120-case PRD evaluation. Fictional tool results and membership metadata; exact-match scoring. No policy compliance or action execution is established."
+}
