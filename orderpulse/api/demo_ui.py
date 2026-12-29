@@ -1,4 +1,4 @@
-﻿"""Local browser page for clearly labelled fictional demonstrations."""
+"""Local browser page for clearly labelled fictional demonstrations."""
 
 from fastapi import APIRouter
 from fastapi.responses import HTMLResponse
@@ -67,6 +67,11 @@ PAGE = """<!doctype html>
       <p>See how the unavailable resolution route responds to a fictional request.</p>
       <button id="resolve">Show fallback</button>
     </article>
+    <article class="card">
+      <h2>4. Fictional investigation</h2>
+      <p>Run fixed tool fixtures and see the zero-credit policy fallback.</p>
+      <button id="investigation">Run investigation</button>
+    </article>
   </section>
 
   <section class="output" aria-live="polite">
@@ -102,6 +107,12 @@ async function run(button, label, url, options) {
 }
 
 const headers = {"Content-Type": "application/json"};
+
+document.getElementById("investigation").onclick = function() {
+  run(this, "Fictional investigation", "/v1/demo/fictional-investigation", {
+    method: "POST"
+  });
+};
 
 document.getElementById("health").onclick = function() {
   run(this, "Service health", "/v1/health");
