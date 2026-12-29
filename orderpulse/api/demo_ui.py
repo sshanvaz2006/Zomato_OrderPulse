@@ -76,7 +76,11 @@ PAGE = """<!doctype html>
 
   <section class="output" aria-live="polite">
     <h2 id="result-title">Result</h2>
-    <pre id="result">Choose an example above.</pre>
+    <p id="summary">Choose an example above to see what happened.</p>
+    <details>
+      <summary>View technical response</summary>
+      <pre id="result">No request has been made yet.</pre>
+    </details>
   </section>
 
   <footer>
@@ -89,17 +93,33 @@ PAGE = """<!doctype html>
 <script>
 const output = document.getElementById("result");
 const title = document.getElementById("result-title");
+const summary = document.getElementById("summary");
 
 async function run(button, label, url, options) {
   button.disabled = true;
   title.textContent = label;
   output.textContent = "Running...";
+  summary.textContent = "Running the selected example...";
   try {
     const response = await fetch(url, options);
     const body = await response.json();
+
+    if (url === "/v1/demo/fictional-investigation" && response.ok) {
+      summary.textContent =
+        "Fictional investigation complete. " +
+        String(body.tool_calls_used) + " fixture tools were used. " +
+        "Policy is unverified, so the example returned a zero-credit fallback. " +
+        "No real credit or support ticket was created.";
+    } else {
+      summary.textContent =
+        "The example returned HTTP " + response.status +
+        ". Open the technical response below for details.";
+    }
+
     output.textContent = "HTTP " + response.status + "\\n" +
                          JSON.stringify(body, null, 2);
   } catch (error) {
+    summary.textContent = "Could not complete the example.";
     output.textContent = "Request failed. Check that the local API is running.";
   } finally {
     button.disabled = false;
