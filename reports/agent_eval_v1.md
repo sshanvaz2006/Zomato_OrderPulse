@@ -124,3 +124,14 @@ Exact query matching may reject reasonable wording variants.
 
 This is not an independent or 120-case PRD evaluation. The
 fixtures are fictional and cannot establish policy compliance.
+
+## Guided local LLM fixture sample
+
+General investigation guidance was revised after examining the
+same three fictional development cases. The guided run produced
+zero of three exact matches: two unscreened proposals and one
+tool-unavailable-or-rejected result. No action was executed.
+
+This is development tuning on previously examined fixtures,
+not an independent evaluation or the 120-case PRD result.
+Policy results were fictional stubs and remained unverified.

@@ -1,5 +1,6 @@
 """Local LLM development sample with schema-shaped fictional tool results."""
 
+import argparse
 import asyncio
 import hashlib
 import json
@@ -18,7 +19,7 @@ from orderpulse.agent.tool_schemas import (
 )
 from scripts.demo_ollama_tool_loop import MODEL, LocalOllamaClient
 from scripts.evaluate_fictional_tool_traces import read_jsonl, score_records
-from scripts.evaluate_ollama_tool_sample import select_sample
+from scripts.evaluate_ollama_tool_sample import output_paths, select_sample
 
 
 class FixtureDispatcher(ToolDispatcher):
@@ -143,8 +144,13 @@ async def collect(sample: list[dict[str, object]]) -> list[dict[str, object]]:
 
 def main() -> None:
     """Capture observations before reading fictional expected labels."""
-    traces_path = Path("reports/ollama_shaped_stub_sample_traces.jsonl")
-    report_path = Path("reports/ollama_shaped_stub_sample_report.json")
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+        "--output-prefix",
+        default="reports/ollama_shaped_stub_sample",
+    )
+    args = parser.parse_args()
+    traces_path, report_path = output_paths(args.output_prefix)
 
     if traces_path.exists() or report_path.exists():
         raise FileExistsError("Output exists; refusing to overwrite")
@@ -164,6 +170,7 @@ def main() -> None:
     report["sample_exact_match_accuracy"] = report.pop("full_set_accuracy")
     report["full_fixture_case_count"] = len(inputs)
     report["model"] = MODEL
+    report["prompt_tuned_after_examining_sample"] = True
     report["adapter_file_sha256"] = adapter_hash
     report["loop_reasons"] = dict(Counter(
         str(row["loop_reason"]) for row in observations

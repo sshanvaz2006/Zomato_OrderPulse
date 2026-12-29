@@ -278,3 +278,39 @@ def test_queued_call_requires_matching_history(monkeypatch):
         asyncio.run(client.next_step(order_id, "Fictional message", ()))
 
     assert client.last_diagnostic == "BATCH_HISTORY_MISMATCH"
+
+def test_generic_investigation_guidance_is_sent(monkeypatch):
+    import asyncio
+
+    from scripts.demo_ollama_tool_loop import LocalOllamaClient
+
+    captured = []
+    order_id = "ZMT-DEMO-20220329-000001"
+
+    def fake_request(payload):
+        captured.append(payload)
+        return {
+            "message": {
+                "tool_calls": [
+                    {
+                        "function": {
+                            "name": "get_order_timeline",
+                            "arguments": {"order_id": order_id},
+                        }
+                    }
+                ]
+            }
+        }
+
+    monkeypatch.setattr(
+        "scripts.demo_ollama_tool_loop.request_ollama", fake_request
+    )
+
+    client = LocalOllamaClient()
+    asyncio.run(client.next_step(order_id, "Fictional message", ()))
+
+    system_message = captured[0]["messages"][0]["content"]
+    assert "predict_order_risk" in system_message
+    assert "get_order_timeline" in system_message
+    assert "k=3" in system_message
+    assert "not proof of membership" in system_message
