@@ -1,0 +1,17 @@
+{
+  "rows_checked": 33732,
+  "missing_timestamps": 0,
+  "saved_vs_recomputed_mismatches": {
+    "kitchen_load_30m": 0,
+    "zone_order_count_60m": 0
+  },
+  "changed_after_future_event": {
+    "kitchen_load_30m": 0,
+    "zone_order_count_60m": 0
+  },
+  "limitations": "This is a development-data consistency and one-event invariance check. It does not prove source availability at prediction time or establish zero leakage.",
+  "git_revision_before_audit_commit": "6546960cee25ed6cb09ab1a9ca35d5f30373997d",
+  "source_sha256": "299a42118005e8563aa009fea1bbe2b8f9fbdb5f543c552f90a91c4c060ac632",
+  "audit_script_sha256": "c7da70d868754c41f865eaeb39d1c66d234284a1ad3cb03fcf6aa2bf2c55ebaf",
+  "test_split_included": false
+}
