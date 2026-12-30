@@ -1,4 +1,4 @@
-﻿"""Audit a provisional delivery-duration assumption on development data."""
+"""Audit a provisional delivery-duration assumption on development data."""
 
 import hashlib
 import json
@@ -7,6 +7,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from orderpulse.data.label_quality import add_duration_quality_flags
 from orderpulse.data.splits import split_by_date
 
 SOURCE = Path("data/processed/orders_interim.parquet")
@@ -45,6 +46,35 @@ def audit(frame: pd.DataFrame) -> dict[str, int]:
     }
 
 
+def summarize_flags(frame: pd.DataFrame) -> dict[str, int]:
+    """Count flags and check agreement with the independent audit counts."""
+    flagged = add_duration_quality_flags(frame)
+    counts = flagged["duration_assumption_quality"].value_counts()
+
+    summary = {
+        name: int(counts.get(name, 0))
+        for name in (
+            "UNASSESSED",
+            "NO_TIMING_CONFLICT_DETECTED",
+            "PICKUP_EQUALS_ASSUMED_DELIVERY",
+            "PICKUP_AFTER_ASSUMED_DELIVERY",
+        )
+    }
+
+    existing = audit(frame)
+    if (
+        summary["UNASSESSED"] != existing["unusable_or_negative_values"]
+        or summary["PICKUP_EQUALS_ASSUMED_DELIVERY"]
+        != existing["pickup_equal_to_assumed_delivery"]
+        or summary["PICKUP_AFTER_ASSUMED_DELIVERY"]
+        != existing["pickup_after_assumed_delivery"]
+        or sum(summary.values()) != len(frame)
+    ):
+        raise ValueError("Quality flags do not agree with audit counts")
+
+    return summary
+
+
 def main() -> None:
     """Check train and validation only; do not save data or model artifacts."""
     if OUTPUT.exists():
@@ -62,6 +92,8 @@ def main() -> None:
         "source_sha256": hashlib.sha256(SOURCE.read_bytes()).hexdigest(),
         "train": audit(train),
         "validation": audit(validation),
+        "train_quality_flags": summarize_flags(train),
+        "validation_quality_flags": summarize_flags(validation),
         "limitations": (
             "A mismatch under this assumption does not prove a source error: "
             "the duration may start at a different event. Equal timestamps may "

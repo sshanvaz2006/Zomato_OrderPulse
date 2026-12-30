@@ -1,0 +1,36 @@
+{
+  "scope": "training and validation data; reserved test excluded",
+  "assumption": "Hypothetical: Time_taken(min) measures elapsed time from order placement to delivery. This source definition is unconfirmed.",
+  "source_sha256": "299a42118005e8563aa009fea1bbe2b8f9fbdb5f543c552f90a91c4c060ac632",
+  "train": {
+    "rows": 26948,
+    "missing_order_timestamp": 0,
+    "missing_pickup_timestamp": 0,
+    "unusable_or_negative_values": 0,
+    "comparable_rows": 26948,
+    "pickup_after_assumed_delivery": 750,
+    "pickup_equal_to_assumed_delivery": 477
+  },
+  "validation": {
+    "rows": 6784,
+    "missing_order_timestamp": 0,
+    "missing_pickup_timestamp": 0,
+    "unusable_or_negative_values": 0,
+    "comparable_rows": 6784,
+    "pickup_after_assumed_delivery": 210,
+    "pickup_equal_to_assumed_delivery": 137
+  },
+  "train_quality_flags": {
+    "UNASSESSED": 0,
+    "NO_TIMING_CONFLICT_DETECTED": 25721,
+    "PICKUP_EQUALS_ASSUMED_DELIVERY": 477,
+    "PICKUP_AFTER_ASSUMED_DELIVERY": 750
+  },
+  "validation_quality_flags": {
+    "UNASSESSED": 0,
+    "NO_TIMING_CONFLICT_DETECTED": 6437,
+    "PICKUP_EQUALS_ASSUMED_DELIVERY": 137,
+    "PICKUP_AFTER_ASSUMED_DELIVERY": 210
+  },
+  "limitations": "A mismatch under this assumption does not prove a source error: the duration may start at a different event. Equal timestamps may also reflect rounding. This check does not establish correct labels or feature availability."
+}
