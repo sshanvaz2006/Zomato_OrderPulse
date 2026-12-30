@@ -1,12 +1,12 @@
-﻿"""Fixed fictional investigation for the local browser demonstration."""
+"""Fixed fictional investigation for the local browser demonstration."""
 
 from typing import Literal
 
 from fastapi import APIRouter, HTTPException
-from pydantic import BaseModel
+from pydantic import BaseModel, ValidationError
 
-from orderpulse.agent.budget import ToolBudget
-from orderpulse.agent.dispatcher import ToolDispatcher
+from orderpulse.agent.budget import ToolBudget, ToolCallLimitExceeded
+from orderpulse.agent.dispatcher import ToolDispatcher, ToolUnavailableError
 from orderpulse.agent.investigation import investigate_order
 from orderpulse.agent.ledger import SimulationLedger
 from orderpulse.agent.tool_results import OrderTimeline, RiskPrediction
@@ -89,11 +89,17 @@ async def fictional_investigation() -> FictionalInvestigationResponse:
             detail="Fictional investigation is unavailable.",
         )
 
-    policy = await dispatcher.call(
-        "search_zomato_policy_rag",
-        {"query": "fictional late delivery", "k": 3},
-        budget,
-    )
+    try:
+        policy = await dispatcher.call(
+            "search_zomato_policy_rag",
+            {"query": "fictional late delivery", "k": 3},
+            budget,
+        )
+    except (ToolUnavailableError, ToolCallLimitExceeded, ValidationError):
+        raise HTTPException(
+            status_code=503,
+            detail="Fictional policy tool is unavailable.",
+        ) from None
     if policy.get("policy_verified") is not False or policy.get("chunks") != []:
         raise HTTPException(
             status_code=503,
