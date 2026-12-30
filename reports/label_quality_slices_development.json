@@ -1,0 +1,65 @@
+{
+  "scope": "previously examined validation dates; not independent",
+  "source_sha256": "299a42118005e8563aa009fea1bbe2b8f9fbdb5f543c552f90a91c4c060ac632",
+  "training_rows": 26267,
+  "periods": {
+    "calibration": {
+      "first_date": "2022-03-26",
+      "last_date": "2022-03-27",
+      "rows": 1860
+    },
+    "threshold_selection": {
+      "first_date": "2022-03-28",
+      "last_date": "2022-03-28",
+      "rows": 998
+    },
+    "later_check": {
+      "first_date": "2022-03-29",
+      "last_date": "2022-03-30",
+      "rows": 1855
+    }
+  },
+  "quality_flags_used_as_model_inputs": false,
+  "later_check_slices": {
+    "ALL_ROWS": {
+      "rows": 1855,
+      "breaches": 33,
+      "metrics": {
+        "average_precision": 0.10893211629890263,
+        "brier": 0.017691013388570924,
+        "log_loss": 0.06974239523062538,
+        "ece": 0.009707393150065987,
+        "selected_threshold": 0.23736899623944518,
+        "f1_at_selected_threshold": 0.10526315789473684
+      }
+    },
+    "NO_TIMING_CONFLICT_DETECTED": {
+      "rows": 1777,
+      "breaches": 33,
+      "metrics": {
+        "average_precision": 0.11468212895449492,
+        "brier": 0.018302373339938366,
+        "log_loss": 0.07178775967535364,
+        "ece": 0.00988541915184199,
+        "selected_threshold": 0.23736899623944518,
+        "f1_at_selected_threshold": 0.10714285714285714
+      }
+    },
+    "PICKUP_EQUALS_ASSUMED_DELIVERY": {
+      "rows": 32,
+      "breaches": 0,
+      "metrics": null
+    },
+    "PICKUP_AFTER_ASSUMED_DELIVERY": {
+      "rows": 46,
+      "breaches": 0,
+      "metrics": null
+    },
+    "UNASSESSED": {
+      "rows": 0,
+      "breaches": 0,
+      "metrics": null
+    }
+  },
+  "limitations": "Quality groups use post-placement pickup information for retrospective analysis only. Duration meaning is unconfirmed. Small groups and repeated validation use limit interpretation. No reserved-test performance or model promotion is established."
+}
