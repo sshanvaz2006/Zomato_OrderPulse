@@ -16,6 +16,7 @@ from pydantic import ValidationError
 from orderpulse.agent.budget import ToolBudget, ToolCallLimitExceeded
 from orderpulse.agent.dispatcher import ToolDispatcher
 from orderpulse.agent.injection_guard import screen_customer_message
+from orderpulse.agent.privacy import mask_customer_contact
 from orderpulse.agent.tool_schemas import (
     GetOrderTimelineArgs,
     PredictOrderRiskArgs,
@@ -120,6 +121,8 @@ async def run_model_loop(
     if screen_customer_message(customer_message).status != "ALLOW":
         return unavailable("INPUT_REVIEW_REQUIRED")
 
+    masked_customer_message = mask_customer_contact(customer_message)
+
     async def run() -> ModelLoopResult:
         history: list[ToolExchange] = []
         seen_call_ids: set[str] = set()
@@ -131,7 +134,7 @@ async def run_model_loop(
             try:
                 step = await client.next_step(
                     order_id,
-                    customer_message,
+                    masked_customer_message,
                     tuple(history),
                 )
             except Exception:  # noqa: BLE001
