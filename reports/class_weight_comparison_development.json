@@ -1,0 +1,44 @@
+{
+  "scope": "previously examined development dates; not independent",
+  "training_rows": 26267,
+  "training_breaches": 334,
+  "periods": {
+    "calibration": {
+      "first_date": "2022-03-26",
+      "last_date": "2022-03-27",
+      "rows": 1860,
+      "breaches": 33
+    },
+    "threshold_selection": {
+      "first_date": "2022-03-28",
+      "last_date": "2022-03-28",
+      "rows": 998,
+      "breaches": 21
+    },
+    "later_check": {
+      "first_date": "2022-03-29",
+      "last_date": "2022-03-30",
+      "rows": 1855,
+      "breaches": 33
+    }
+  },
+  "later_check_calibrated_results": {
+    "standard": {
+      "average_precision": 0.10893211629890263,
+      "brier": 0.017691013388570924,
+      "log_loss": 0.06974239523062538,
+      "ece": 0.009707393150065987,
+      "selected_threshold": 0.23736899623944518,
+      "f1_at_selected_threshold": 0.10526315789473684
+    },
+    "balanced": {
+      "average_precision": 0.10019836939684161,
+      "brier": 0.01833107959186255,
+      "log_loss": 0.07171182400012568,
+      "ece": 0.009836985411570891,
+      "selected_threshold": 0.5140059874233183,
+      "f1_at_selected_threshold": 0.0
+    }
+  },
+  "limitations": "Provisional labels and unverified feature availability. Validation dates have been examined before. No reserved-test performance, model promotion, or real-order use is established."
+}
