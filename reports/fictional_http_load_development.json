@@ -1,0 +1,15 @@
+{
+  "scope": "local fictional endpoint development load check",
+  "client_git_revision": "6988aceb4c776549e48bff1389eb6fd4515090f4",
+  "requests": 30,
+  "workers": 5,
+  "statuses": {
+    "200": 30
+  },
+  "valid_fictional_responses": 30,
+  "failed_or_unexpected_responses": 0,
+  "total_seconds": 2.085,
+  "successful_p50_ms": 316.634,
+  "successful_p95_ms": 576.276,
+  "limitations": "Local fictional fixtures only, 30 requests and 5 workers. Not the real risk or resolution service, not a production load test, and not evidence of meeting PRD latency targets. The separately running server revision is not independently verified."
+}
