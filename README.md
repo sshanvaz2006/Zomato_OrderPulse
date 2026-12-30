@@ -1,5 +1,7 @@
 # OrderPulse
 
+See [PROJECT_STATUS.md](PROJECT_STATUS.md) for the current prototype status and demo.
+
 OrderPulse is a delivery-risk and support-resolution prototype developed
 against the internship requirements. It combines data preparation,
 experimental machine learning, hybrid retrieval, agent safeguards and a

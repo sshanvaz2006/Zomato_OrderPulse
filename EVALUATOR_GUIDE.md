@@ -1,5 +1,7 @@
 # OrderPulse Evaluator Guide
 
+For the current demo and limitations, start with [PROJECT_STATUS.md](PROJECT_STATUS.md).
+
 ## Current status
 
 OrderPulse is a development prototype, not a production service. It includes
@@ -14,8 +16,10 @@ are not implemented.
 
 Use Windows with Python 3.13 and follow the installation commands in README.md.
 Installation requires internet access and substantial disk space. The lock
-file is a development-environment snapshot. Clean-clone and ZIP installation
-still require verification.
+file is a development-environment snapshot. An earlier Windows snapshot
+was installed in a fresh virtual environment; the latest ZIP has only been
+checked using the existing environment. Offline dependency installation
+and a fresh install of the latest ZIP remain unverified.
 
 ## Run the offline demonstration
 
